@@ -1,0 +1,41 @@
+.departments-page { padding: 16px 28px 32px; overflow: auto; }
+.departments-heading { display:flex; gap:12px; align-items:center; }
+.departments-heading h1 { font-size:30px; letter-spacing:-1px; font-weight:500; }
+.departments-description { font-size:13px; color:#70777c; margin:10px 0 24px; }
+.department-search { position:relative; max-width:360px; margin-bottom:24px; }
+.department-search svg { position:absolute; top:10px; left:11px; color:#7d858a; }
+.department-search input { padding-left:35px; }
+.department-directory { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:18px; }
+.department-directory-card { border:1px solid #e6e9eb; border-radius:14px; padding:22px; background:#fff; }
+.department-directory-card header { display:flex; align-items:center; gap:10px; }
+.department-directory-card h2 { font-size:16px; font-weight:500; }
+.department-swatch { width:10px; height:10px; border-radius:50%; background:var(--department-color); }
+.department-counts,.department-empty { font-size:12px; color:#737d85; margin-top:14px; }
+.department-directory-card ul { margin-top:16px; }
+.department-directory-card li a { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid #eef0f1; font-size:13px; }
+.department-directory-card a:hover,.department-unassigned a:hover { text-decoration:underline; }
+.department-unassigned { margin-top:24px; font-size:13px; color:#606b73; }
+.department-unassigned summary { cursor:pointer; }
+.department-unassigned ul { display:grid; gap:10px; margin-top:14px; }
+.department-back { display:inline-flex; align-items:center; gap:7px; margin-top:28px; font-size:12px; color:#626e76; }
+/* The widest zoom is a readable company overview, independent of canvas scale. */
+.department-overview { position:absolute; inset:64px 24px 60px; z-index:5; overflow:auto; pointer-events:auto; }
+.department-overview-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:8px 0 18px; color:#677178; font-size:12px; }
+.department-overview-heading strong { font-size:16px; color:#30383e; font-weight:500; }
+.department-overview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; }
+.department-overview-card { display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding:22px; border-radius:20px; min-height:144px; text-align:left; background:color-mix(in srgb,var(--department-color,#7a848d) 22%,#f5f7f8); color:#303a42; cursor:pointer; pointer-events:auto; }
+.department-overview-card:hover { box-shadow:0 5px 16px #19282218; }
+.department-overview-card:focus-visible { outline:2px solid #426de0; outline-offset:3px; }
+.department-overview-card strong { font-size:21px; line-height:1.15; font-weight:500; }
+.department-overview-card > span { font-size:12px; }
+.department-overview-kind { display:flex; width:100%; justify-content:space-between; opacity:.7; }
+.veroni-canvas:has(.department-overview) .react-flow__viewport { opacity:0; visibility:hidden; pointer-events:none; }
+.veroni-canvas:has(.department-overview) .react-flow__viewport * { visibility:hidden !important; pointer-events:none !important; }
+@media(max-width:767px) {
+  .departments-page { padding:12px 16px 24px; }
+  .department-overview { inset:64px 16px 98px; }
+  .department-overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .department-overview-card { padding:14px; min-height:126px; gap:10px; }
+  .department-overview-card strong { font-size:17px; }
+  .department-overview-heading { align-items:flex-start; flex-direction:column; gap:4px; }
+}

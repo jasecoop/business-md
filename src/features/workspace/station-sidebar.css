@@ -1,0 +1,136 @@
+/* Shared navigation only. Process canvas, cards and workspace geometry are unchanged. */
+.station-sidebar-header {
+  padding: 12px 12px 8px;
+}
+.station-sidebar-company {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px;
+  border-radius: 8px;
+}
+.station-sidebar-company:hover {
+  background: var(--sidebar-accent);
+}
+.station-sidebar-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #242424;
+  color: white;
+}
+.station-sidebar-company > div {
+  min-width: 0;
+  flex: 1;
+}
+.station-sidebar-company select {
+  appearance: none;
+  width: 100%;
+  padding: 0 18px 0 0;
+  background: transparent;
+  color: #242424;
+  font:
+    500 14px/20px "Inter Variable",
+    sans-serif;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  border: 0;
+}
+.station-sidebar-company select:focus-visible {
+  outline: 2px solid #527569;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.station-sidebar-company > div > span {
+  display: block;
+  color: #777;
+  font:
+    11px/16px "Inter Variable",
+    sans-serif;
+}
+.station-sidebar-chevron {
+  pointer-events: none;
+  color: #777;
+  flex-shrink: 0;
+}
+.station-sidebar-content {
+  padding: 4px 8px;
+  gap: 12px;
+  font-family: "Inter Variable", sans-serif;
+}
+.station-sidebar-content [data-slot="sidebar-group"] {
+  padding: 4px;
+}
+.station-sidebar-content [data-slot="sidebar-group-label"] {
+  height: 30px;
+  padding-inline: 8px;
+  color: #7a7a7a;
+  font-size: 11px;
+  font-weight: 500;
+}
+.station-sidebar-content [data-slot="sidebar-menu"],
+.station-sidebar-footer [data-slot="sidebar-menu"] {
+  gap: 3px;
+}
+.station-sidebar-content [data-slot="sidebar-menu-button"],
+.station-sidebar-footer [data-slot="sidebar-menu-button"] {
+  height: 36px;
+  padding-inline: 10px;
+  gap: 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  color: #454545;
+}
+.station-sidebar-content [data-slot="sidebar-menu-button"] > svg,
+.station-sidebar-footer [data-slot="sidebar-menu-button"] > svg {
+  width: 16px;
+  height: 16px;
+  color: #707070;
+  stroke-width: 1.65;
+}
+.station-sidebar-content [data-active] {
+  font-weight: 500;
+  color: #222;
+}
+.station-sidebar-content [data-slot="sidebar-menu-sub"] {
+  margin: 3px 0 6px 18px;
+  padding-left: 14px;
+  padding-right: 0;
+  gap: 2px;
+  border-color: #e5e5e5;
+}
+.station-sidebar-content [data-slot="sidebar-menu-sub-button"] {
+  font-size: 12px;
+  height: 30px;
+  color: #696969;
+}
+.station-sidebar-content [data-slot="sidebar-menu-action"] {
+  top: 8px;
+  right: 7px;
+  color: #777;
+}
+.station-sidebar-content [data-slot="sidebar-menu-action"] svg {
+  transform: rotate(-90deg);
+  transition: transform 120ms;
+}
+.station-sidebar-content
+  [data-slot="sidebar-menu-action"]
+  svg.station-sidebar-expanded {
+  transform: rotate(0);
+}
+.station-sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid #ededeb;
+  font-family: "Inter Variable", sans-serif;
+}
+/* Activity sits on its own; the expandable sections follow after a gap. */
+.station-sidebar-content > nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

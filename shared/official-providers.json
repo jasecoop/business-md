@@ -1,0 +1,68 @@
+[
+  {
+    "label": "Cloudflare Docs",
+    "provider": "Cloudflare",
+    "endpoint": "https://docs.mcp.cloudflare.com/mcp",
+    "source": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/"
+  },
+  {
+    "label": "Figma",
+    "provider": "Figma",
+    "endpoint": "https://mcp.figma.com/mcp",
+    "source": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/"
+  },
+  {
+    "label": "GitHub",
+    "provider": "GitHub",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "source": "https://github.com/github/github-mcp-server#remote-github-mcp-server"
+  },
+  {
+    "label": "Google Developer Knowledge",
+    "provider": "Google",
+    "endpoint": "https://developerknowledge.googleapis.com/mcp",
+    "source": "https://developers.google.com/knowledge/mcp"
+  },
+  {
+    "label": "HubSpot",
+    "provider": "HubSpot",
+    "endpoint": "https://mcp.hubspot.com/",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server"
+  },
+  {
+    "label": "Linear",
+    "provider": "Linear",
+    "endpoint": "https://mcp.linear.app/mcp",
+    "source": "https://linear.app/docs/mcp"
+  },
+  {
+    "label": "Notion",
+    "provider": "Notion",
+    "endpoint": "https://mcp.notion.com/mcp",
+    "source": "https://developers.notion.com/docs/get-started-with-mcp"
+  },
+  {
+    "label": "Sentry",
+    "provider": "Sentry",
+    "endpoint": "https://mcp.sentry.dev/mcp",
+    "source": "https://docs.sentry.io/product/sentry-mcp/"
+  },
+  {
+    "label": "Stripe",
+    "provider": "Stripe",
+    "endpoint": "https://mcp.stripe.com",
+    "source": "https://docs.stripe.com/mcp"
+  },
+  {
+    "label": "Supabase",
+    "provider": "Supabase",
+    "endpoint": "https://mcp.supabase.com/mcp",
+    "source": "https://supabase.com/docs/guides/getting-started/mcp"
+  },
+  {
+    "label": "Vercel",
+    "provider": "Vercel",
+    "endpoint": "https://mcp.vercel.com",
+    "source": "https://vercel.com/docs/mcp/vercel-mcp"
+  }
+]

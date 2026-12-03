@@ -1,0 +1,5 @@
+[
+  {"label":"Google Developer Knowledge · Search documentation","endpoint":"https://developerknowledge.googleapis.com/mcp","upstream":"search_documents","scope":"","auth":"google-key"},
+  {"label":"Google Developer Knowledge · Get documents","endpoint":"https://developerknowledge.googleapis.com/mcp","upstream":"get_documents","scope":"","auth":"google-key"},
+  {"label":"Linear · List issues","endpoint":"https://mcp.linear.app/mcp","upstream":"list_issues","scope":"read","auth":"oauth"}
+]

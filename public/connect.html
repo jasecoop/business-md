@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Connect an AI tool · Control Station</title>
+  <style>
+    body {
+      margin: 6vh auto;
+      padding: 0 1.5rem;
+      max-width: 48rem;
+      font: 1rem/1.6 system-ui;
+      color: #182e28;
+      background: #fafbf8;
+    }
+    pre {
+      padding: 1rem;
+      background: white;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    select {
+      font: inherit;
+    }
+    a {
+      color: #225b47;
+    }
+  </style>
+  <main>
+    <a href="/stations.html">Company stations</a>
+    <h1>Connect an AI tool</h1>
+    <p id="station"></p>
+    <label
+      >Client configuration
+      <select id="format">
+        <option value="stdio">Local stdio client (JSON)</option>
+        <option value="http">Remote HTTP client with custom headers</option>
+      </select></label
+    >
+    <p>
+      On the client machine, install cloudflared and sign in to this station
+      host.
+    </p>
+    <pre id="login"></pre>
+    <section id="local">
+      <h2>Local adapter</h2>
+      <p>
+        Install Node.js 24 and run <code>npm ci</code> in your Control Station
+        checkout. In your harness’s MCP settings, replace the example script
+        path below with its absolute path on that machine.
+      </p>
+      <pre id="config"></pre>
+    </section>
+    <section id="remote" hidden>
+      <h2>Streamable HTTP</h2>
+      <p>Set the server URL to this endpoint.</p>
+      <pre id="endpoint"></pre>
+      <p>Retrieve the short-lived session token on the signed-in machine.</p>
+      <pre id="token-command"></pre>
+      <p>
+        In the client’s private headers, set <code>Cookie</code> to
+        <code>CF_Authorization=&lt;application token&gt;</code>. Renew the token
+        when the session expires.
+      </p>
+    </section>
+    <p>
+      Reconnect the client and ask it to list your companies. Choose the station
+      ID above to search its Markdown.
+    </p>
+  </main>
+  <script type="module">
+    const field = (id) => document.getElementById(id);
+    const origin = location.origin;
+    const id = new URLSearchParams(location.search).get("company");
+    field("station").textContent = id
+      ? "Station ID: " + id
+      : "Choose a station from the company directory.";
+    field("login").textContent = "cloudflared access login " + origin;
+    field("endpoint").textContent = origin + "/mcp";
+    field("token-command").textContent =
+      "cloudflared access token --app " + origin;
+    field("config").textContent = JSON.stringify(
+      {
+        mcpServers: {
+          "company-knowledge": {
+            command: "node",
+            args: [
+              "/absolute/path/to/control-station/scripts/mcp-stdio.mjs",
+              origin,
+            ],
+          },
+        },
+      },
+      null,
+      2,
+    );
+    field("format").addEventListener("change", (e) => {
+      field("local").hidden = e.target.value !== "stdio";
+      field("remote").hidden = e.target.value !== "http";
+    });
+  </script>
+</html>

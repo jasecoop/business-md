@@ -1,0 +1,4095 @@
+{
+  "overview": null,
+  "presentation": {
+    "layoutRevision": "1",
+    "notice": ""
+  },
+  "index": [
+    {
+      "id": "approve-return",
+      "kind": "action",
+      "title": "Approve return",
+      "summary": "Approve a requested return after inspecting the item and recording the decision.",
+      "path": "business-map/actions/approve-return.md",
+      "status": "draft"
+    },
+    {
+      "id": "release-order",
+      "kind": "action",
+      "title": "Release order",
+      "summary": "Release a paid order for fulfilment after checking payment and order details.",
+      "path": "business-map/actions/release-order.md",
+      "status": "draft"
+    },
+    {
+      "id": "experience",
+      "kind": "group",
+      "title": "Customer experience",
+      "summary": "Business concepts in customer experience.",
+      "path": "business-map/groups/experience.md",
+      "status": "draft"
+    },
+    {
+      "id": "sales",
+      "kind": "group",
+      "title": "Sales & fulfilment",
+      "summary": "Business concepts in sales & fulfilment.",
+      "path": "business-map/groups/sales.md",
+      "status": "draft"
+    },
+    {
+      "id": "supply",
+      "kind": "group",
+      "title": "Product & supply",
+      "summary": "Business concepts in product & supply.",
+      "path": "business-map/groups/supply.md",
+      "status": "draft"
+    },
+    {
+      "id": "customer",
+      "kind": "object",
+      "title": "Customer",
+      "summary": "A person buying from the footwear business.",
+      "path": "business-map/objects/customer.md",
+      "status": "draft"
+    },
+    {
+      "id": "inventory",
+      "kind": "object",
+      "title": "Inventory item",
+      "summary": "Available stock for a particular SKU at a location.",
+      "path": "business-map/objects/inventory.md",
+      "status": "draft"
+    },
+    {
+      "id": "order-line",
+      "kind": "object",
+      "title": "Order line",
+      "summary": "The quantity and agreed price of one SKU in an order.",
+      "path": "business-map/objects/order-line.md",
+      "status": "draft"
+    },
+    {
+      "id": "order",
+      "kind": "object",
+      "title": "Order",
+      "summary": "A customer purchase, from payment to fulfilment.",
+      "path": "business-map/objects/order.md",
+      "status": "draft"
+    },
+    {
+      "id": "product",
+      "kind": "object",
+      "title": "Product style",
+      "summary": "The design of a shoe, across its sizes and colourways.",
+      "path": "business-map/objects/product.md",
+      "status": "draft"
+    },
+    {
+      "id": "return",
+      "kind": "object",
+      "title": "Return",
+      "summary": "A request to return a purchased item.",
+      "path": "business-map/objects/return.md",
+      "status": "draft"
+    },
+    {
+      "id": "shipment",
+      "kind": "object",
+      "title": "Shipment",
+      "summary": "A delivery carrying an order to a customer.",
+      "path": "business-map/objects/shipment.md",
+      "status": "draft"
+    },
+    {
+      "id": "sku",
+      "kind": "object",
+      "title": "SKU",
+      "summary": "A sellable combination of style, colour and size.",
+      "path": "business-map/objects/sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "supplier",
+      "kind": "object",
+      "title": "Supplier",
+      "summary": "The companies that make and supply the footwear.",
+      "path": "business-map/objects/supplier.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.customer-id",
+      "kind": "property",
+      "title": "Customer ID",
+      "summary": "The identifier of the referenced customer.",
+      "path": "business-map/properties/property.customer-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.order-id",
+      "kind": "property",
+      "title": "Order ID",
+      "summary": "The identifier of the referenced order.",
+      "path": "business-map/properties/property.order-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.product-id",
+      "kind": "property",
+      "title": "Style ID",
+      "summary": "The identifier of the referenced style.",
+      "path": "business-map/properties/property.product-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.sku-id",
+      "kind": "property",
+      "title": "SKU ID",
+      "summary": "The stable identifier of a SKU, reused wherever that SKU is referenced.",
+      "path": "business-map/properties/property.sku-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.supplier-id",
+      "kind": "property",
+      "title": "Supplier ID",
+      "summary": "The identifier of the referenced supplier.",
+      "path": "business-map/properties/property.supplier-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "customer-orders",
+      "kind": "relationship",
+      "title": "places",
+      "summary": "Customer places order.",
+      "path": "business-map/relationships/customer-orders.md",
+      "status": "draft"
+    },
+    {
+      "id": "line-sku",
+      "kind": "relationship",
+      "title": "purchases",
+      "summary": "An order line references the SKU being purchased.",
+      "path": "business-map/relationships/line-sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "order-lines",
+      "kind": "relationship",
+      "title": "contains",
+      "summary": "Order contains order line.",
+      "path": "business-map/relationships/order-lines.md",
+      "status": "draft"
+    },
+    {
+      "id": "order-shipment",
+      "kind": "relationship",
+      "title": "fulfilled by",
+      "summary": "Order fulfilled by shipment.",
+      "path": "business-map/relationships/order-shipment.md",
+      "status": "draft"
+    },
+    {
+      "id": "product-sku",
+      "kind": "relationship",
+      "title": "has variants",
+      "summary": "Product style has variants sku.",
+      "path": "business-map/relationships/product-sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "return-line",
+      "kind": "relationship",
+      "title": "returns",
+      "summary": "Return returns order line.",
+      "path": "business-map/relationships/return-line.md",
+      "status": "draft"
+    },
+    {
+      "id": "sku-inventory",
+      "kind": "relationship",
+      "title": "has stock",
+      "summary": "SKU has stock inventory item.",
+      "path": "business-map/relationships/sku-inventory.md",
+      "status": "draft"
+    },
+    {
+      "id": "supplier-product",
+      "kind": "relationship",
+      "title": "supplies",
+      "summary": "Supplier supplies product style.",
+      "path": "business-map/relationships/supplier-product.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.customer",
+      "kind": "source",
+      "title": "Customer",
+      "summary": "Where AI finds customers.",
+      "path": "intelligence/sources/customer.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.inventory",
+      "kind": "source",
+      "title": "Inventory item",
+      "summary": "Where AI finds inventory.",
+      "path": "intelligence/sources/inventory.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.order-line",
+      "kind": "source",
+      "title": "Order line",
+      "summary": "Where AI finds order lines.",
+      "path": "intelligence/sources/order-line.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.order",
+      "kind": "source",
+      "title": "Order",
+      "summary": "Where AI finds orders.",
+      "path": "intelligence/sources/order.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.product",
+      "kind": "source",
+      "title": "Product style",
+      "summary": "Where AI finds product styles.",
+      "path": "intelligence/sources/product.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.return",
+      "kind": "source",
+      "title": "Return",
+      "summary": "Where AI finds returns.",
+      "path": "intelligence/sources/return.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.shipment",
+      "kind": "source",
+      "title": "Shipment",
+      "summary": "Where AI finds shipments.",
+      "path": "intelligence/sources/shipment.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.sku",
+      "kind": "source",
+      "title": "SKU",
+      "summary": "Where AI finds sku records.",
+      "path": "intelligence/sources/sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns",
+      "kind": "process",
+      "title": "Returns & refunds",
+      "summary": "From a customer return request to a checked item and a resolved refund.",
+      "path": "processes/returns/process.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.approve-return",
+      "kind": "process-step",
+      "title": "Approve return",
+      "summary": "Apply the existing approval action for an eligible request.",
+      "path": "processes/returns/steps/approve-return.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.close-case",
+      "kind": "process-step",
+      "title": "Notify customer and close",
+      "summary": "Communicate the outcome and close the case.",
+      "path": "processes/returns/steps/close-case.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.confirm-request",
+      "kind": "process-step",
+      "title": "Confirm the request",
+      "summary": "Establish the purchase and the reason for the return.",
+      "path": "processes/returns/steps/confirm-request.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.decline-return",
+      "kind": "process-step",
+      "title": "Explain the declined return",
+      "summary": "Communicate the decision and escalation route.",
+      "path": "processes/returns/steps/decline-return.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.inspect-item",
+      "kind": "process-step",
+      "title": "Inspect item",
+      "summary": "Check the returned footwear against the purchase.",
+      "path": "processes/returns/steps/inspect-item.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.issue-refund",
+      "kind": "process-step",
+      "title": "Issue refund",
+      "summary": "Resolve the refund after the inspection decision.",
+      "path": "processes/returns/steps/issue-refund.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.needs-input",
+      "kind": "process-step",
+      "title": "Resolve an exception",
+      "summary": "Request a human decision on an exceptional return.",
+      "path": "processes/returns/steps/needs-input.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.record-disposition",
+      "kind": "process-step",
+      "title": "Record inventory disposition",
+      "summary": "Decide whether the item can return to sellable stock.",
+      "path": "processes/returns/steps/record-disposition.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.return-instructions",
+      "kind": "process-step",
+      "title": "Send return instructions",
+      "summary": "Arrange receipt of the return.",
+      "path": "processes/returns/steps/return-instructions.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.review-return",
+      "kind": "process-step",
+      "title": "Review return",
+      "summary": "Assess eligibility and select an outcome.",
+      "path": "processes/returns/steps/review-return.md",
+      "status": "draft"
+    }
+  ],
+  "groups": [
+    {
+      "id": "supply",
+      "name": "Product & supply",
+      "color": "#527569",
+      "tint": "#eef4f0",
+      "width": 540,
+      "height": 410,
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "sales",
+      "name": "Sales & fulfilment",
+      "color": "#687ea3",
+      "tint": "#eff3f9",
+      "width": 540,
+      "height": 410,
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "experience",
+      "name": "Customer experience",
+      "color": "#a48153",
+      "tint": "#f8f3ea",
+      "width": 540,
+      "height": 232,
+      "position": {
+        "x": 320,
+        "y": 500
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "product",
+      "name": "Product style",
+      "group": "supply",
+      "description": "The design of a shoe, across its sizes and colourways.",
+      "primary": true,
+      "properties": [
+        {
+          "id": "id",
+          "name": "Style ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": true,
+          "definitionId": "property.product-id",
+          "shared": true,
+          "source": "business-map/properties/property.product-id.md",
+          "description": "The identifier of the referenced style.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "name",
+          "name": "Style name",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "product.name",
+          "shared": false,
+          "source": "business-map/objects/product.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "collection",
+          "name": "Collection",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "product.collection",
+          "shared": false,
+          "source": "business-map/objects/product.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "supplier_id",
+          "name": "Supplier ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "property.supplier-id",
+          "shared": true,
+          "source": "business-map/properties/property.supplier-id.md",
+          "description": "The identifier of the referenced supplier.",
+          "options": [],
+          "unit": ""
+        }
+      ],
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "source": "business-map/objects/product.md"
+    },
+    {
+      "id": "sku",
+      "name": "SKU",
+      "group": "supply",
+      "description": "A sellable combination of style, colour and size.",
+      "primary": true,
+      "properties": [
+        {
+          "id": "id",
+          "name": "SKU ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": true,
+          "definitionId": "property.sku-id",
+          "shared": true,
+          "source": "business-map/properties/property.sku-id.md",
+          "description": "The stable identifier of a SKU, reused wherever that SKU is referenced.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "name",
+          "name": "Variant name",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "sku.name",
+          "shared": false,
+          "source": "business-map/objects/sku.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "product_id",
+          "name": "Style ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "property.product-id",
+          "shared": true,
+          "source": "business-map/properties/property.product-id.md",
+          "description": "The identifier of the referenced style.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "size",
+          "name": "UK size",
+          "type": "number",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "sku.size",
+          "shared": false,
+          "source": "business-map/objects/sku.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "colour",
+          "name": "Colour",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "sku.colour",
+          "shared": false,
+          "source": "business-map/objects/sku.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "price",
+          "name": "Price · GBP",
+          "type": "number",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "sku.price",
+          "shared": false,
+          "source": "business-map/objects/sku.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        }
+      ],
+      "position": {
+        "x": 296,
+        "y": 80
+      },
+      "source": "business-map/objects/sku.md"
+    },
+    {
+      "id": "supplier",
+      "name": "Supplier",
+      "group": "supply",
+      "description": "The companies that make and supply the footwear.",
+      "primary": true,
+      "properties": [
+        {
+          "id": "id",
+          "name": "Supplier ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": true,
+          "definitionId": "property.supplier-id",
+          "shared": true,
+          "source": "business-map/properties/property.supplier-id.md",
+          "description": "The identifier of the referenced supplier.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "name",
+          "name": "Company name",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "supplier.name",
+          "shared": false,
+          "source": "business-map/objects/supplier.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "country",
+          "name": "Country",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "supplier.country",
+          "shared": false,
+          "source": "business-map/objects/supplier.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "lead_days",
+          "name": "Lead time · days",
+          "type": "number",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "supplier.lead_days",
+          "shared": false,
+          "source": "business-map/objects/supplier.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        }
+      ],
+      "position": {
+        "x": 24,
+        "y": 252
+      },
+      "source": "business-map/objects/supplier.md"
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory item",
+      "group": "supply",
+      "description": "Available stock for a particular SKU at a location.",
+      "primary": true,
+      "properties": [
+        {
+          "id": "id",
+          "name": "Inventory ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": true,
+          "definitionId": "inventory.id",
+          "shared": false,
+          "source": "business-map/objects/inventory.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "name",
+          "name": "Stock location",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "inventory.name",
+          "shared": false,
+          "source": "business-map/objects/inventory.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "sku_id",
+          "name": "SKU ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "property.sku-id",
+          "shared": true,
+          "source": "business-map/properties/property.sku-id.md",
+          "description": "The stable identifier of a SKU, reused wherever that SKU is referenced.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "available",
+          "name": "Available pairs",
+          "type": "number",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "inventory.available",
+          "shared": false,
+          "source": "business-map/objects/inventory.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "reorder_point",
+          "name": "Reorder point",
+          "type": "number",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "inventory.reorder_point",
+          "shared": false,
+          "source": "business-map/objects/inventory.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        }
+      ],
+      "position": {
+        "x": 296,
+        "y": 252
+      },
+      "source": "business-map/objects/inventory.md"
+    },
+    {
+      "id": "order",
+      "name": "Order",
+      "group": "sales",
+      "description": "A customer purchase, from payment to fulfilment.",
+      "primary": true,
+      "properties": [
+        {
+          "id": "id",
+          "name": "Order ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": true,
+          "definitionId": "property.order-id",
+          "shared": true,
+          "source": "business-map/properties/property.order-id.md",
+          "description": "The identifier of the referenced order.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "name",
+          "name": "Order reference",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "order.name",
+          "shared": false,
+          "source": "business-map/objects/order.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "customer_id",
+          "name": "Customer ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "property.customer-id",
+          "shared": true,
+          "source": "business-map/properties/property.customer-id.md",
+          "description": "The identifier of the referenced customer.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "status",
+          "name": "Status",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "order.status",
+          "shared": false,
+          "source": "business-map/objects/order.md",
+          "description": "The lifecycle state of a order; independent of other objects' status fields.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "total",
+          "name": "Total · GBP",
+          "type": "number",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "order.total",
+          "shared": false,
+          "source": "business-map/objects/order.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        }
+      ],
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "source": "business-map/objects/order.md"
+    },
+    {
+      "id": "order-line",
+      "name": "Order line",
+      "group": "sales",
+      "description": "The quantity and agreed price of one SKU in an order.",
+      "primary": true,
+      "properties": [
+        {
+          "id": "id",
+          "name": "Line ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": true,
+          "definitionId": "order-line.id",
+          "shared": false,
+          "source": "business-map/objects/order-line.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "name",
+          "name": "Description",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "order-line.name",
+          "shared": false,
+          "source": "business-map/objects/order-line.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "order_id",
+          "name": "Order ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "property.order-id",
+          "shared": true,
+          "source": "business-map/properties/property.order-id.md",
+          "description": "The identifier of the referenced order.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "sku_id",
+          "name": "SKU ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "property.sku-id",
+          "shared": true,
+          "source": "business-map/properties/property.sku-id.md",
+          "description": "The stable identifier of a SKU, reused wherever that SKU is referenced.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "quantity",
+          "name": "Quantity",
+          "type": "number",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "order-line.quantity",
+          "shared": false,
+          "source": "business-map/objects/order-line.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        }
+      ],
+      "position": {
+        "x": 296,
+        "y": 80
+      },
+      "source": "business-map/objects/order-line.md"
+    },
+    {
+      "id": "shipment",
+      "name": "Shipment",
+      "group": "sales",
+      "description": "A delivery carrying an order to a customer.",
+      "primary": true,
+      "properties": [
+        {
+          "id": "id",
+          "name": "Shipment ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": true,
+          "definitionId": "shipment.id",
+          "shared": false,
+          "source": "business-map/objects/shipment.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "name",
+          "name": "Tracking reference",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "shipment.name",
+          "shared": false,
+          "source": "business-map/objects/shipment.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "order_id",
+          "name": "Order ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "property.order-id",
+          "shared": true,
+          "source": "business-map/properties/property.order-id.md",
+          "description": "The identifier of the referenced order.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "status",
+          "name": "Status",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "shipment.status",
+          "shared": false,
+          "source": "business-map/objects/shipment.md",
+          "description": "The lifecycle state of a shipment; independent of other objects' status fields.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "carrier",
+          "name": "Carrier",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "shipment.carrier",
+          "shared": false,
+          "source": "business-map/objects/shipment.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        }
+      ],
+      "position": {
+        "x": 24,
+        "y": 252
+      },
+      "source": "business-map/objects/shipment.md"
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "group": "experience",
+      "description": "A person buying from the footwear business.",
+      "primary": true,
+      "properties": [
+        {
+          "id": "id",
+          "name": "Customer ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": true,
+          "definitionId": "property.customer-id",
+          "shared": true,
+          "source": "business-map/properties/property.customer-id.md",
+          "description": "The identifier of the referenced customer.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "name",
+          "name": "Customer name",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "customer.name",
+          "shared": false,
+          "source": "business-map/objects/customer.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "email",
+          "name": "Email",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "customer.email",
+          "shared": false,
+          "source": "business-map/objects/customer.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        }
+      ],
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "source": "business-map/objects/customer.md"
+    },
+    {
+      "id": "return",
+      "name": "Return",
+      "group": "experience",
+      "description": "A request to return a purchased item.",
+      "primary": true,
+      "properties": [
+        {
+          "id": "id",
+          "name": "Return ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": true,
+          "definitionId": "return.id",
+          "shared": false,
+          "source": "business-map/objects/return.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "name",
+          "name": "Return reference",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "return.name",
+          "shared": false,
+          "source": "business-map/objects/return.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "order_line_id",
+          "name": "Order line ID",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "return.order_line_id",
+          "shared": false,
+          "source": "business-map/objects/return.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "status",
+          "name": "Status",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "return.status",
+          "shared": false,
+          "source": "business-map/objects/return.md",
+          "description": "The lifecycle state of a return; independent of other objects' status fields.",
+          "options": [],
+          "unit": ""
+        },
+        {
+          "id": "reason",
+          "name": "Reason",
+          "type": "text",
+          "required": true,
+          "primaryKey": false,
+          "definitionId": "return.reason",
+          "shared": false,
+          "source": "business-map/objects/return.md",
+          "description": "",
+          "options": [],
+          "unit": ""
+        }
+      ],
+      "position": {
+        "x": 296,
+        "y": 80
+      },
+      "source": "business-map/objects/return.md"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "customer-orders",
+      "from": "customer",
+      "to": "order",
+      "label": "places",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "order",
+        "property": "customer_id",
+        "target_object": "customer",
+        "target_property": "id"
+      },
+      "description": "Customer places order.",
+      "body": "# Customer → Order\n\nCustomer places order.\n\nThe order.customer_id field references customer.id. This defines the connection; actual records remain in the operational system.",
+      "source": "business-map/relationships/customer-orders.md",
+      "status": "draft"
+    },
+    {
+      "id": "line-sku",
+      "from": "order-line",
+      "to": "sku",
+      "label": "purchases",
+      "cardinality": "many-to-one",
+      "backing": {
+        "object": "order-line",
+        "property": "sku_id",
+        "target_object": "sku",
+        "target_property": "id"
+      },
+      "description": "An order line references the SKU being purchased.",
+      "body": "# Order line → SKU\n\nAn order line references the SKU being purchased.\n\nThe order-line.sku_id field references sku.id. This defines the connection; actual records remain in the operational system.",
+      "source": "business-map/relationships/line-sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "order-lines",
+      "from": "order",
+      "to": "order-line",
+      "label": "contains",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "order-line",
+        "property": "order_id",
+        "target_object": "order",
+        "target_property": "id"
+      },
+      "description": "Order contains order line.",
+      "body": "# Order → Order line\n\nOrder contains order line.\n\nThe order-line.order_id field references order.id. This defines the connection; actual records remain in the operational system.",
+      "source": "business-map/relationships/order-lines.md",
+      "status": "draft"
+    },
+    {
+      "id": "order-shipment",
+      "from": "order",
+      "to": "shipment",
+      "label": "fulfilled by",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "shipment",
+        "property": "order_id",
+        "target_object": "order",
+        "target_property": "id"
+      },
+      "description": "Order fulfilled by shipment.",
+      "body": "# Order → Shipment\n\nOrder fulfilled by shipment.\n\nThe shipment.order_id field references order.id. This defines the connection; actual records remain in the operational system.",
+      "source": "business-map/relationships/order-shipment.md",
+      "status": "draft"
+    },
+    {
+      "id": "product-sku",
+      "from": "product",
+      "to": "sku",
+      "label": "has variants",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "sku",
+        "property": "product_id",
+        "target_object": "product",
+        "target_property": "id"
+      },
+      "description": "Product style has variants sku.",
+      "body": "# Product style → SKU\n\nProduct style has variants sku.\n\nThe sku.product_id field references product.id. This defines the connection; actual records remain in the operational system.",
+      "source": "business-map/relationships/product-sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "return-line",
+      "from": "return",
+      "to": "order-line",
+      "label": "returns",
+      "cardinality": "many-to-one",
+      "backing": {
+        "object": "return",
+        "property": "order_line_id",
+        "target_object": "order-line",
+        "target_property": "id"
+      },
+      "description": "Return returns order line.",
+      "body": "# Return → Order line\n\nReturn returns order line.\n\nThe return.order_line_id field references order-line.id. This defines the connection; actual records remain in the operational system.",
+      "source": "business-map/relationships/return-line.md",
+      "status": "draft"
+    },
+    {
+      "id": "sku-inventory",
+      "from": "sku",
+      "to": "inventory",
+      "label": "has stock",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "inventory",
+        "property": "sku_id",
+        "target_object": "sku",
+        "target_property": "id"
+      },
+      "description": "SKU has stock inventory item.",
+      "body": "# SKU → Inventory item\n\nSKU has stock inventory item.\n\nThe inventory.sku_id field references sku.id. This defines the connection; actual records remain in the operational system.",
+      "source": "business-map/relationships/sku-inventory.md",
+      "status": "draft"
+    },
+    {
+      "id": "supplier-product",
+      "from": "supplier",
+      "to": "product",
+      "label": "supplies",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "product",
+        "property": "supplier_id",
+        "target_object": "supplier",
+        "target_property": "id"
+      },
+      "description": "Supplier supplies product style.",
+      "body": "# Supplier → Product style\n\nSupplier supplies product style.\n\nThe product.supplier_id field references supplier.id. This defines the connection; actual records remain in the operational system.",
+      "source": "business-map/relationships/supplier-product.md",
+      "status": "draft"
+    }
+  ],
+  "actions": [
+    {
+      "id": "approve-return",
+      "name": "Approve return",
+      "description": "Approve a requested return after inspecting the item and recording the decision.",
+      "object": "return",
+      "review": "human",
+      "parameters": [
+        {
+          "id": "record_id",
+          "title": "Record ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "decision_note",
+          "title": "Decision note",
+          "type": "text",
+          "required": true,
+          "min_length": 5
+        }
+      ],
+      "preconditions": [
+        {
+          "property": "status",
+          "equals": "Requested"
+        }
+      ],
+      "effects": [
+        {
+          "property": "status",
+          "set": "Approved"
+        }
+      ],
+      "checks": [
+        "Inspect the returned item and confirm eligibility.",
+        "Confirm the return is still requested."
+      ],
+      "body": "# Approve return\n\nApprove a requested return after inspecting the item and recording the decision.\n\nThis is an illustrative action definition. No execution service is connected.\n\nWhen implemented, recheck the current record and permissions at execution time, apply the state change once, and record the actor, decision note and resulting revision in the activity history.",
+      "source": "business-map/actions/approve-return.md",
+      "status": "draft"
+    },
+    {
+      "id": "release-order",
+      "name": "Release order",
+      "description": "Release a paid order for fulfilment after checking payment and order details.",
+      "object": "order",
+      "review": "human",
+      "parameters": [
+        {
+          "id": "record_id",
+          "title": "Record ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "decision_note",
+          "title": "Decision note",
+          "type": "text",
+          "required": true,
+          "min_length": 5
+        }
+      ],
+      "preconditions": [
+        {
+          "property": "status",
+          "equals": "Paid"
+        }
+      ],
+      "effects": [
+        {
+          "property": "status",
+          "set": "Ready to fulfil"
+        }
+      ],
+      "checks": [
+        "Verify payment and delivery details.",
+        "Confirm the order is still paid and has not already been released."
+      ],
+      "body": "# Release order\n\nRelease a paid order for fulfilment after checking payment and order details.\n\nThis is an illustrative action definition. No execution service is connected.\n\nWhen implemented, recheck the current record and permissions at execution time, apply the state change once, and record the actor, decision note and resulting revision in the activity history.",
+      "source": "business-map/actions/release-order.md",
+      "status": "draft"
+    }
+  ],
+  "processes": [
+    {
+      "process_role": "process",
+      "group": null,
+      "lifecycle": {
+        "version": 1,
+        "notes": "Lifecycle not mapped yet. The procedure is preserved separately.",
+        "containers": []
+      },
+      "id": "returns",
+      "title": "Returns & refunds",
+      "summary": "From a customer return request to a checked item and a resolved refund.",
+      "owner": "Customer experience lead",
+      "status": "draft",
+      "source": "processes/returns/process.md",
+      "body": "This draft adapts the earlier returns process into activity-based steps. Process steps, branches and procedures share one maintained definition.\n\nSupplier/input and output/recipient associations are explicit modelling interpretations of the original SIPOC cards. The escalation route is represented as a human-input step returning to review. Customer support owns case closure as described in the original SOP; finance retains the refund confirmation. These mappings should be reviewed with the business.\n\nNo workflow is executed by this definition. The refund automation remains a proposal.",
+      "object": "return",
+      "state_property": "status",
+      "related_objects": [
+        "customer",
+        "order",
+        "order-line",
+        "sku",
+        "inventory"
+      ],
+      "purpose": "Resolve footwear returns consistently, retaining evidence of eligibility, inspection and the refund decision.",
+      "trigger": {
+        "kind": "manual",
+        "description": "A customer requests a return against an order line."
+      },
+      "prerequisites": "Match the return to its order line and SKU. Confirm proof of purchase and the applicable returns policy.",
+      "exceptions": "Escalate missing proof of purchase, worn items, suspected fraud and disputed decisions to the customer experience lead. Do not issue a second refund for the same return.",
+      "controls": "Retain the approval note, inspection evidence and refund reference. Reconcile refunds to order lines. Automation steps are proposals, not enabled integrations.",
+      "clarification": "The source flow approves a return before warehouse inspection, while the linked Approve return action describes approval after inspection. Confirm the intended approval point before execution.",
+      "tools": [],
+      "people": [],
+      "example": false,
+      "definition_stage": "mapped",
+      "entry": "returns.confirm-request",
+      "sipoc": {
+        "suppliers": [
+          {
+            "id": "customer-source",
+            "title": "Customer submitting the return",
+            "object": "customer"
+          },
+          {
+            "id": "fulfilment-team",
+            "title": "Order fulfilment team",
+            "object": "order"
+          }
+        ],
+        "inputs": [
+          {
+            "id": "return-information",
+            "title": "Return reason and proof of purchase",
+            "object": "return",
+            "supplied_by": [
+              "customer-source"
+            ]
+          },
+          {
+            "id": "purchased-variant",
+            "title": "Purchased size and colour",
+            "object": "sku",
+            "supplied_by": [
+              "fulfilment-team"
+            ]
+          },
+          {
+            "id": "original-line",
+            "title": "Original order line",
+            "object": "order-line",
+            "supplied_by": [
+              "fulfilment-team"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "resolved-return",
+            "title": "Resolved return and decision",
+            "object": "return",
+            "received_by": [
+              "customer-outcome",
+              "internal-teams"
+            ]
+          },
+          {
+            "id": "inventory-disposition",
+            "title": "Inventory disposition",
+            "object": "inventory",
+            "received_by": [
+              "internal-teams"
+            ]
+          }
+        ],
+        "customers": [
+          {
+            "id": "customer-outcome",
+            "title": "Customer receiving the outcome",
+            "object": "customer"
+          },
+          {
+            "id": "internal-teams",
+            "title": "Finance and warehouse teams",
+            "object": null
+          }
+        ]
+      },
+      "steps": [
+        {
+          "id": "returns.confirm-request",
+          "title": "Confirm the request",
+          "summary": "Establish the purchase and the reason for the return.",
+          "step_type": "task",
+          "responsible": "Customer support",
+          "inputs": [
+            "return-information",
+            "purchased-variant",
+            "original-line"
+          ],
+          "outputs": [],
+          "outcomes": [
+            "complete"
+          ],
+          "evidence": [],
+          "action": null,
+          "body": "Confirm the order line, reason and customer contact. Verify the order, item, size and reason. Match the return to its order line and SKU, and confirm proof of purchase and the applicable returns policy.",
+          "source": "processes/returns/steps/confirm-request.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        },
+        {
+          "id": "returns.review-return",
+          "title": "Review return",
+          "summary": "Assess eligibility and select an outcome.",
+          "step_type": "decision",
+          "responsible": "Customer support",
+          "inputs": [
+            "return-information",
+            "original-line"
+          ],
+          "outputs": [],
+          "outcomes": [
+            "eligible",
+            "not-eligible",
+            "needs-input"
+          ],
+          "evidence": [
+            {
+              "id": "decision-note",
+              "title": "Eligibility decision and supporting note",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "action": null,
+          "body": "Check eligibility and record the inspection decision. Use the Approve return action only when the request qualifies. Escalate missing proof of purchase, worn items, suspected fraud and disputed decisions to the customer experience lead.",
+          "source": "processes/returns/steps/review-return.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        },
+        {
+          "id": "returns.approve-return",
+          "title": "Approve return",
+          "summary": "Apply the existing approval action for an eligible request.",
+          "step_type": "action",
+          "responsible": "Customer support",
+          "inputs": [],
+          "outputs": [],
+          "outcomes": [
+            "complete"
+          ],
+          "evidence": [],
+          "action": "approve-return",
+          "body": "Use the linked Approve return definition for the selected return. Retain the approval note. The original process and action disagree about whether inspection happens before this approval; resolve that question before execution.",
+          "source": "processes/returns/steps/approve-return.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        },
+        {
+          "id": "returns.return-instructions",
+          "title": "Send return instructions",
+          "summary": "Arrange receipt of the return.",
+          "step_type": "task",
+          "responsible": "Warehouse team",
+          "inputs": [],
+          "outputs": [],
+          "outcomes": [
+            "complete"
+          ],
+          "evidence": [],
+          "action": null,
+          "body": "Issue return instructions and await the parcel.",
+          "source": "processes/returns/steps/return-instructions.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        },
+        {
+          "id": "returns.inspect-item",
+          "title": "Inspect item",
+          "summary": "Check the returned footwear against the purchase.",
+          "step_type": "task",
+          "responsible": "Warehouse team",
+          "inputs": [
+            "purchased-variant",
+            "original-line"
+          ],
+          "outputs": [],
+          "outcomes": [
+            "complete"
+          ],
+          "evidence": [
+            {
+              "id": "inspection",
+              "title": "Inspection evidence",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "action": null,
+          "body": "Match the SKU and size; inspect wear, damage and packaging. Warehouse staff receive and inspect the shoes, packaging and SKU.",
+          "source": "processes/returns/steps/inspect-item.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        },
+        {
+          "id": "returns.record-disposition",
+          "title": "Record inventory disposition",
+          "summary": "Decide whether the item can return to sellable stock.",
+          "step_type": "task",
+          "responsible": "Warehouse team",
+          "inputs": [],
+          "outputs": [
+            "inventory-disposition"
+          ],
+          "outcomes": [
+            "complete"
+          ],
+          "evidence": [
+            {
+              "id": "disposition",
+              "title": "Inventory disposition",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "action": null,
+          "body": "Record the inspection evidence and disposition. Record whether the item can return to sellable stock.",
+          "source": "processes/returns/steps/record-disposition.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        },
+        {
+          "id": "returns.issue-refund",
+          "title": "Issue refund",
+          "summary": "Resolve the refund after the inspection decision.",
+          "step_type": "automation-proposal",
+          "responsible": "Finance team",
+          "inputs": [
+            "original-line"
+          ],
+          "outputs": [],
+          "outcomes": [
+            "complete"
+          ],
+          "evidence": [
+            {
+              "id": "refund-reference",
+              "title": "Refund reference",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "action": null,
+          "body": "Proposed automation: issue a refund only after approved inspection. Requires a payment integration and approval policy. Finance confirms the refund amount and payment reference. Reconcile refunds to order lines. Do not issue a second refund for the same return.",
+          "source": "processes/returns/steps/issue-refund.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        },
+        {
+          "id": "returns.close-case",
+          "title": "Notify customer and close",
+          "summary": "Communicate the outcome and close the case.",
+          "step_type": "task",
+          "responsible": "Customer support",
+          "inputs": [],
+          "outputs": [
+            "resolved-return"
+          ],
+          "outcomes": [],
+          "evidence": [],
+          "action": null,
+          "body": "Record the refund reference and notify the customer. Customer support informs the customer and closes the case.",
+          "source": "processes/returns/steps/close-case.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        },
+        {
+          "id": "returns.decline-return",
+          "title": "Explain the declined return",
+          "summary": "Communicate the decision and escalation route.",
+          "step_type": "task",
+          "responsible": "Customer support",
+          "inputs": [],
+          "outputs": [
+            "resolved-return"
+          ],
+          "outcomes": [],
+          "evidence": [],
+          "action": null,
+          "body": "Explain the decision and the escalation route.",
+          "source": "processes/returns/steps/decline-return.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        },
+        {
+          "id": "returns.needs-input",
+          "title": "Resolve an exception",
+          "summary": "Request a human decision on an exceptional return.",
+          "step_type": "human-input",
+          "responsible": "Customer experience lead",
+          "inputs": [],
+          "outputs": [],
+          "outcomes": [
+            "resolved"
+          ],
+          "evidence": [
+            {
+              "id": "clarification",
+              "title": "Clarification or escalation decision",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "action": null,
+          "body": "Resolve missing proof of purchase, worn items, suspected fraud or a disputed decision. Return the case to eligibility review after clarification.",
+          "source": "processes/returns/steps/needs-input.md",
+          "status": "draft",
+          "tools": [],
+          "approval_required": false,
+          "automation": null
+        }
+      ],
+      "transitions": [
+        {
+          "from": "returns.confirm-request",
+          "outcome": "complete",
+          "to": "returns.review-return"
+        },
+        {
+          "from": "returns.review-return",
+          "outcome": "eligible",
+          "to": "returns.approve-return"
+        },
+        {
+          "from": "returns.review-return",
+          "outcome": "not-eligible",
+          "to": "returns.decline-return"
+        },
+        {
+          "from": "returns.review-return",
+          "outcome": "needs-input",
+          "to": "returns.needs-input"
+        },
+        {
+          "from": "returns.approve-return",
+          "outcome": "complete",
+          "to": "returns.return-instructions"
+        },
+        {
+          "from": "returns.return-instructions",
+          "outcome": "complete",
+          "to": "returns.inspect-item"
+        },
+        {
+          "from": "returns.inspect-item",
+          "outcome": "complete",
+          "to": "returns.record-disposition"
+        },
+        {
+          "from": "returns.record-disposition",
+          "outcome": "complete",
+          "to": "returns.issue-refund"
+        },
+        {
+          "from": "returns.issue-refund",
+          "outcome": "complete",
+          "to": "returns.close-case"
+        },
+        {
+          "from": "returns.needs-input",
+          "outcome": "resolved",
+          "to": "returns.review-return"
+        }
+      ],
+      "terminals": [
+        "returns.close-case",
+        "returns.decline-return"
+      ]
+    }
+  ],
+  "tools": [],
+  "people": [],
+  "agents": [],
+  "properties": [
+    {
+      "id": "property.customer-id",
+      "name": "Customer ID",
+      "type": "text",
+      "description": "The identifier of the referenced customer.",
+      "source": "business-map/properties/property.customer-id.md",
+      "shared": true,
+      "usedBy": [
+        {
+          "object": "customer",
+          "property": "id",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "object": "order",
+          "property": "customer_id",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "property.order-id",
+      "name": "Order ID",
+      "type": "text",
+      "description": "The identifier of the referenced order.",
+      "source": "business-map/properties/property.order-id.md",
+      "shared": true,
+      "usedBy": [
+        {
+          "object": "order-line",
+          "property": "order_id",
+          "required": true,
+          "primaryKey": false
+        },
+        {
+          "object": "order",
+          "property": "id",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "object": "shipment",
+          "property": "order_id",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "property.product-id",
+      "name": "Style ID",
+      "type": "text",
+      "description": "The identifier of the referenced style.",
+      "source": "business-map/properties/property.product-id.md",
+      "shared": true,
+      "usedBy": [
+        {
+          "object": "product",
+          "property": "id",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "object": "sku",
+          "property": "product_id",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "property.sku-id",
+      "name": "SKU ID",
+      "type": "text",
+      "description": "The stable identifier of a SKU, reused wherever that SKU is referenced.",
+      "source": "business-map/properties/property.sku-id.md",
+      "shared": true,
+      "usedBy": [
+        {
+          "object": "inventory",
+          "property": "sku_id",
+          "required": true,
+          "primaryKey": false
+        },
+        {
+          "object": "order-line",
+          "property": "sku_id",
+          "required": true,
+          "primaryKey": false
+        },
+        {
+          "object": "sku",
+          "property": "id",
+          "required": true,
+          "primaryKey": true
+        }
+      ]
+    },
+    {
+      "id": "property.supplier-id",
+      "name": "Supplier ID",
+      "type": "text",
+      "description": "The identifier of the referenced supplier.",
+      "source": "business-map/properties/property.supplier-id.md",
+      "shared": true,
+      "usedBy": [
+        {
+          "object": "product",
+          "property": "supplier_id",
+          "required": true,
+          "primaryKey": false
+        },
+        {
+          "object": "supplier",
+          "property": "id",
+          "required": true,
+          "primaryKey": true
+        }
+      ]
+    },
+    {
+      "id": "customer.name",
+      "name": "Customer name",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/customer.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "customer",
+          "property": "name",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "customer.email",
+      "name": "Email",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/customer.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "customer",
+          "property": "email",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "inventory.id",
+      "name": "Inventory ID",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/inventory.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "inventory",
+          "property": "id",
+          "required": true,
+          "primaryKey": true
+        }
+      ]
+    },
+    {
+      "id": "inventory.name",
+      "name": "Stock location",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/inventory.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "inventory",
+          "property": "name",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "inventory.available",
+      "name": "Available pairs",
+      "type": "number",
+      "description": "",
+      "source": "business-map/objects/inventory.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "inventory",
+          "property": "available",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "inventory.reorder_point",
+      "name": "Reorder point",
+      "type": "number",
+      "description": "",
+      "source": "business-map/objects/inventory.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "inventory",
+          "property": "reorder_point",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "order-line.id",
+      "name": "Line ID",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/order-line.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "order-line",
+          "property": "id",
+          "required": true,
+          "primaryKey": true
+        }
+      ]
+    },
+    {
+      "id": "order-line.name",
+      "name": "Description",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/order-line.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "order-line",
+          "property": "name",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "order-line.quantity",
+      "name": "Quantity",
+      "type": "number",
+      "description": "",
+      "source": "business-map/objects/order-line.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "order-line",
+          "property": "quantity",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "order.name",
+      "name": "Order reference",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/order.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "order",
+          "property": "name",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "order.status",
+      "name": "Status",
+      "type": "text",
+      "description": "The lifecycle state of a order; independent of other objects' status fields.",
+      "source": "business-map/objects/order.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "order",
+          "property": "status",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "order.total",
+      "name": "Total · GBP",
+      "type": "number",
+      "description": "",
+      "source": "business-map/objects/order.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "order",
+          "property": "total",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "product.name",
+      "name": "Style name",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/product.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "product",
+          "property": "name",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "product.collection",
+      "name": "Collection",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/product.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "product",
+          "property": "collection",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "return.id",
+      "name": "Return ID",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/return.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "return",
+          "property": "id",
+          "required": true,
+          "primaryKey": true
+        }
+      ]
+    },
+    {
+      "id": "return.name",
+      "name": "Return reference",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/return.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "return",
+          "property": "name",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "return.order_line_id",
+      "name": "Order line ID",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/return.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "return",
+          "property": "order_line_id",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "return.status",
+      "name": "Status",
+      "type": "text",
+      "description": "The lifecycle state of a return; independent of other objects' status fields.",
+      "source": "business-map/objects/return.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "return",
+          "property": "status",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "return.reason",
+      "name": "Reason",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/return.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "return",
+          "property": "reason",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "shipment.id",
+      "name": "Shipment ID",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/shipment.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "shipment",
+          "property": "id",
+          "required": true,
+          "primaryKey": true
+        }
+      ]
+    },
+    {
+      "id": "shipment.name",
+      "name": "Tracking reference",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/shipment.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "shipment",
+          "property": "name",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "shipment.status",
+      "name": "Status",
+      "type": "text",
+      "description": "The lifecycle state of a shipment; independent of other objects' status fields.",
+      "source": "business-map/objects/shipment.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "shipment",
+          "property": "status",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "shipment.carrier",
+      "name": "Carrier",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/shipment.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "shipment",
+          "property": "carrier",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "sku.name",
+      "name": "Variant name",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/sku.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "sku",
+          "property": "name",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "sku.size",
+      "name": "UK size",
+      "type": "number",
+      "description": "",
+      "source": "business-map/objects/sku.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "sku",
+          "property": "size",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "sku.colour",
+      "name": "Colour",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/sku.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "sku",
+          "property": "colour",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "sku.price",
+      "name": "Price · GBP",
+      "type": "number",
+      "description": "",
+      "source": "business-map/objects/sku.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "sku",
+          "property": "price",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "supplier.name",
+      "name": "Company name",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/supplier.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "supplier",
+          "property": "name",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "supplier.country",
+      "name": "Country",
+      "type": "text",
+      "description": "",
+      "source": "business-map/objects/supplier.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "supplier",
+          "property": "country",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    },
+    {
+      "id": "supplier.lead_days",
+      "name": "Lead time · days",
+      "type": "number",
+      "description": "",
+      "source": "business-map/objects/supplier.md",
+      "shared": false,
+      "usedBy": [
+        {
+          "object": "supplier",
+          "property": "lead_days",
+          "required": true,
+          "primaryKey": false
+        }
+      ]
+    }
+  ],
+  "intelligence": {
+    "sources": [
+      {
+        "id": "source.customer",
+        "object": "customer",
+        "primary": {
+          "tool": "shopify",
+          "reads": "Customers"
+        },
+        "also": [
+          {
+            "tool": "hubspot",
+            "reads": "Contacts"
+          },
+          {
+            "tool": "posthog",
+            "reads": "Persons"
+          }
+        ],
+        "suggested": [],
+        "notes": "Match Shopify customers to HubSpot contacts by email. Don't return email addresses unless asked.",
+        "source": "intelligence/sources/customer.md",
+        "updated": "2026-12-02"
+      },
+      {
+        "id": "source.inventory",
+        "object": "inventory",
+        "primary": {
+          "tool": "shopify",
+          "reads": "Inventory levels"
+        },
+        "also": [],
+        "suggested": [
+          {
+            "tool": "xero",
+            "reads": "Items",
+            "role": "also",
+            "reason": "Xero tracks item costs that match inventory items."
+          }
+        ],
+        "notes": "",
+        "source": "intelligence/sources/inventory.md",
+        "updated": "2026-12-02"
+      },
+      {
+        "id": "source.order-line",
+        "object": "order-line",
+        "primary": {
+          "tool": "shopify",
+          "reads": "Order line items"
+        },
+        "also": [],
+        "suggested": [],
+        "notes": "",
+        "source": "intelligence/sources/order-line.md",
+        "updated": "2026-12-02"
+      },
+      {
+        "id": "source.order",
+        "object": "order",
+        "primary": {
+          "tool": "shopify",
+          "reads": "Orders"
+        },
+        "also": [
+          {
+            "tool": "xero",
+            "reads": "Invoices"
+          }
+        ],
+        "suggested": [],
+        "notes": "Exclude test and cancelled orders when counting revenue.",
+        "source": "intelligence/sources/order.md",
+        "updated": "2026-12-02"
+      },
+      {
+        "id": "source.product",
+        "object": "product",
+        "primary": {
+          "tool": "shopify",
+          "reads": "Products"
+        },
+        "also": [],
+        "suggested": [],
+        "notes": "",
+        "source": "intelligence/sources/product.md",
+        "updated": "2026-12-02"
+      },
+      {
+        "id": "source.return",
+        "object": "return",
+        "primary": null,
+        "also": [],
+        "suggested": [
+          {
+            "tool": "shopify",
+            "reads": "Refunds",
+            "role": "primary",
+            "reason": "Shopify has a Refund record with order, reason and amount."
+          }
+        ],
+        "notes": "",
+        "source": "intelligence/sources/return.md",
+        "updated": "2026-12-02"
+      },
+      {
+        "id": "source.shipment",
+        "object": "shipment",
+        "primary": {
+          "tool": "shopify",
+          "reads": "Fulfillments"
+        },
+        "also": [],
+        "suggested": [],
+        "notes": "",
+        "source": "intelligence/sources/shipment.md",
+        "updated": "2026-12-02"
+      },
+      {
+        "id": "source.sku",
+        "object": "sku",
+        "primary": {
+          "tool": "hubspot",
+          "reads": "Product variants"
+        },
+        "also": [],
+        "suggested": [],
+        "notes": "",
+        "source": "intelligence/sources/sku.md",
+        "updated": "2026-12-02"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "schema_version": 1,
+      "id": "approve-return",
+      "kind": "action",
+      "title": "Approve return",
+      "summary": "Approve a requested return after inspecting the item and recording the decision.",
+      "object": "return",
+      "review": "human",
+      "parameters": [
+        {
+          "id": "record_id",
+          "title": "Record ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "decision_note",
+          "title": "Decision note",
+          "type": "text",
+          "required": true,
+          "min_length": 5
+        }
+      ],
+      "preconditions": [
+        {
+          "property": "status",
+          "equals": "Requested"
+        }
+      ],
+      "effects": [
+        {
+          "property": "status",
+          "set": "Approved"
+        }
+      ],
+      "checks": [
+        "Inspect the returned item and confirm eligibility.",
+        "Confirm the return is still requested."
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/actions/approve-return.md",
+      "body": "# Approve return\n\nApprove a requested return after inspecting the item and recording the decision.\n\nThis is an illustrative action definition. No execution service is connected.\n\nWhen implemented, recheck the current record and permissions at execution time, apply the state change once, and record the actor, decision note and resulting revision in the activity history.",
+      "raw": "---\nschema_version: 1\nid: approve-return\nkind: action\ntitle: Approve return\nsummary: Approve a requested return after inspecting the item and recording the\n  decision.\nobject: return\nreview: human\nparameters:\n  - id: record_id\n    title: Record ID\n    type: text\n    required: true\n  - id: decision_note\n    title: Decision note\n    type: text\n    required: true\n    min_length: 5\npreconditions:\n  - property: status\n    equals: Requested\neffects:\n  - property: status\n    set: Approved\nchecks:\n  - Inspect the returned item and confirm eligibility.\n  - Confirm the return is still requested.\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Approve return\n\nApprove a requested return after inspecting the item and recording the decision.\n\nThis is an illustrative action definition. No execution service is connected.\n\nWhen implemented, recheck the current record and permissions at execution time, apply the state change once, and record the actor, decision note and resulting revision in the activity history.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "release-order",
+      "kind": "action",
+      "title": "Release order",
+      "summary": "Release a paid order for fulfilment after checking payment and order details.",
+      "object": "order",
+      "review": "human",
+      "parameters": [
+        {
+          "id": "record_id",
+          "title": "Record ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "decision_note",
+          "title": "Decision note",
+          "type": "text",
+          "required": true,
+          "min_length": 5
+        }
+      ],
+      "preconditions": [
+        {
+          "property": "status",
+          "equals": "Paid"
+        }
+      ],
+      "effects": [
+        {
+          "property": "status",
+          "set": "Ready to fulfil"
+        }
+      ],
+      "checks": [
+        "Verify payment and delivery details.",
+        "Confirm the order is still paid and has not already been released."
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/actions/release-order.md",
+      "body": "# Release order\n\nRelease a paid order for fulfilment after checking payment and order details.\n\nThis is an illustrative action definition. No execution service is connected.\n\nWhen implemented, recheck the current record and permissions at execution time, apply the state change once, and record the actor, decision note and resulting revision in the activity history.",
+      "raw": "---\nschema_version: 1\nid: release-order\nkind: action\ntitle: Release order\nsummary: Release a paid order for fulfilment after checking payment and order details.\nobject: order\nreview: human\nparameters:\n  - id: record_id\n    title: Record ID\n    type: text\n    required: true\n  - id: decision_note\n    title: Decision note\n    type: text\n    required: true\n    min_length: 5\npreconditions:\n  - property: status\n    equals: Paid\neffects:\n  - property: status\n    set: Ready to fulfil\nchecks:\n  - Verify payment and delivery details.\n  - Confirm the order is still paid and has not already been released.\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Release order\n\nRelease a paid order for fulfilment after checking payment and order details.\n\nThis is an illustrative action definition. No execution service is connected.\n\nWhen implemented, recheck the current record and permissions at execution time, apply the state change once, and record the actor, decision note and resulting revision in the activity history.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "experience",
+      "kind": "group",
+      "title": "Customer experience",
+      "summary": "Business concepts in customer experience.",
+      "color": "#a48153",
+      "tint": "#f8f3ea",
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/groups/experience.md",
+      "body": "# Customer experience\n\nA visual grouping for related business concepts in the footwear example.",
+      "raw": "---\nschema_version: 1\nid: experience\nkind: group\ntitle: Customer experience\nsummary: Business concepts in customer experience.\ncolor: \"#a48153\"\ntint: \"#f8f3ea\"\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Customer experience\n\nA visual grouping for related business concepts in the footwear example.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "sales",
+      "kind": "group",
+      "title": "Sales & fulfilment",
+      "summary": "Business concepts in sales & fulfilment.",
+      "color": "#687ea3",
+      "tint": "#eff3f9",
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/groups/sales.md",
+      "body": "# Sales & fulfilment\n\nA visual grouping for related business concepts in the footwear example.",
+      "raw": "---\nschema_version: 1\nid: sales\nkind: group\ntitle: Sales & fulfilment\nsummary: Business concepts in sales & fulfilment.\ncolor: \"#687ea3\"\ntint: \"#eff3f9\"\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Sales & fulfilment\n\nA visual grouping for related business concepts in the footwear example.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "supply",
+      "kind": "group",
+      "title": "Product & supply",
+      "summary": "Business concepts in product & supply.",
+      "color": "#527569",
+      "tint": "#eef4f0",
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/groups/supply.md",
+      "body": "# Product & supply\n\nA visual grouping for related business concepts in the footwear example.",
+      "raw": "---\nschema_version: 1\nid: supply\nkind: group\ntitle: Product & supply\nsummary: Business concepts in product & supply.\ncolor: \"#527569\"\ntint: \"#eef4f0\"\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Product & supply\n\nA visual grouping for related business concepts in the footwear example.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "customer",
+      "kind": "object",
+      "title": "Customer",
+      "summary": "A person buying from the footwear business.",
+      "group": "experience",
+      "properties": [
+        {
+          "id": "id",
+          "required": true,
+          "primary_key": true,
+          "ref": "property.customer-id"
+        },
+        {
+          "id": "name",
+          "required": true,
+          "title": "Customer name",
+          "type": "text"
+        },
+        {
+          "id": "email",
+          "required": true,
+          "title": "Email",
+          "type": "text"
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/objects/customer.md",
+      "body": "# Customer\n\nA person buying from the footwear business.\n\nThis is a concept definition, not a list of live business records.",
+      "raw": "---\nschema_version: 1\nid: customer\nkind: object\ntitle: Customer\nsummary: A person buying from the footwear business.\ngroup: experience\nproperties:\n  - id: id\n    required: true\n    primary_key: true\n    ref: property.customer-id\n  - id: name\n    required: true\n    title: Customer name\n    type: text\n  - id: email\n    required: true\n    title: Email\n    type: text\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Customer\n\nA person buying from the footwear business.\n\nThis is a concept definition, not a list of live business records.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "inventory",
+      "kind": "object",
+      "title": "Inventory item",
+      "summary": "Available stock for a particular SKU at a location.",
+      "group": "supply",
+      "properties": [
+        {
+          "id": "id",
+          "required": true,
+          "primary_key": true,
+          "title": "Inventory ID",
+          "type": "text"
+        },
+        {
+          "id": "name",
+          "required": true,
+          "title": "Stock location",
+          "type": "text"
+        },
+        {
+          "id": "sku_id",
+          "required": true,
+          "ref": "property.sku-id"
+        },
+        {
+          "id": "available",
+          "required": true,
+          "title": "Available pairs",
+          "type": "number"
+        },
+        {
+          "id": "reorder_point",
+          "required": true,
+          "title": "Reorder point",
+          "type": "number"
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/objects/inventory.md",
+      "body": "# Inventory item\n\nAvailable stock for a particular SKU at a location.\n\nThis is a concept definition, not a list of live business records.",
+      "raw": "---\nschema_version: 1\nid: inventory\nkind: object\ntitle: Inventory item\nsummary: Available stock for a particular SKU at a location.\ngroup: supply\nproperties:\n  - id: id\n    required: true\n    primary_key: true\n    title: Inventory ID\n    type: text\n  - id: name\n    required: true\n    title: Stock location\n    type: text\n  - id: sku_id\n    required: true\n    ref: property.sku-id\n  - id: available\n    required: true\n    title: Available pairs\n    type: number\n  - id: reorder_point\n    required: true\n    title: Reorder point\n    type: number\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Inventory item\n\nAvailable stock for a particular SKU at a location.\n\nThis is a concept definition, not a list of live business records.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "order-line",
+      "kind": "object",
+      "title": "Order line",
+      "summary": "The quantity and agreed price of one SKU in an order.",
+      "group": "sales",
+      "properties": [
+        {
+          "id": "id",
+          "required": true,
+          "primary_key": true,
+          "title": "Line ID",
+          "type": "text"
+        },
+        {
+          "id": "name",
+          "required": true,
+          "title": "Description",
+          "type": "text"
+        },
+        {
+          "id": "order_id",
+          "required": true,
+          "ref": "property.order-id"
+        },
+        {
+          "id": "sku_id",
+          "required": true,
+          "ref": "property.sku-id"
+        },
+        {
+          "id": "quantity",
+          "required": true,
+          "title": "Quantity",
+          "type": "number"
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/objects/order-line.md",
+      "body": "# Order line\n\nThe quantity and agreed price of one SKU in an order.\n\nThis is a concept definition, not a list of live business records.",
+      "raw": "---\nschema_version: 1\nid: order-line\nkind: object\ntitle: Order line\nsummary: The quantity and agreed price of one SKU in an order.\ngroup: sales\nproperties:\n  - id: id\n    required: true\n    primary_key: true\n    title: Line ID\n    type: text\n  - id: name\n    required: true\n    title: Description\n    type: text\n  - id: order_id\n    required: true\n    ref: property.order-id\n  - id: sku_id\n    required: true\n    ref: property.sku-id\n  - id: quantity\n    required: true\n    title: Quantity\n    type: number\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Order line\n\nThe quantity and agreed price of one SKU in an order.\n\nThis is a concept definition, not a list of live business records.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "order",
+      "kind": "object",
+      "title": "Order",
+      "summary": "A customer purchase, from payment to fulfilment.",
+      "group": "sales",
+      "properties": [
+        {
+          "id": "id",
+          "required": true,
+          "primary_key": true,
+          "ref": "property.order-id"
+        },
+        {
+          "id": "name",
+          "required": true,
+          "title": "Order reference",
+          "type": "text"
+        },
+        {
+          "id": "customer_id",
+          "required": true,
+          "ref": "property.customer-id"
+        },
+        {
+          "id": "status",
+          "required": true,
+          "title": "Status",
+          "type": "text",
+          "description": "The lifecycle state of a order; independent of other objects' status fields."
+        },
+        {
+          "id": "total",
+          "required": true,
+          "title": "Total · GBP",
+          "type": "number"
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/objects/order.md",
+      "body": "# Order\n\nA customer purchase, from payment to fulfilment.\n\nThis is a concept definition, not a list of live business records.",
+      "raw": "---\nschema_version: 1\nid: order\nkind: object\ntitle: Order\nsummary: A customer purchase, from payment to fulfilment.\ngroup: sales\nproperties:\n  - id: id\n    required: true\n    primary_key: true\n    ref: property.order-id\n  - id: name\n    required: true\n    title: Order reference\n    type: text\n  - id: customer_id\n    required: true\n    ref: property.customer-id\n  - id: status\n    required: true\n    title: Status\n    type: text\n    description: The lifecycle state of a order; independent of other objects'\n      status fields.\n  - id: total\n    required: true\n    title: Total · GBP\n    type: number\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Order\n\nA customer purchase, from payment to fulfilment.\n\nThis is a concept definition, not a list of live business records.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "product",
+      "kind": "object",
+      "title": "Product style",
+      "summary": "The design of a shoe, across its sizes and colourways.",
+      "group": "supply",
+      "properties": [
+        {
+          "id": "id",
+          "required": true,
+          "primary_key": true,
+          "ref": "property.product-id"
+        },
+        {
+          "id": "name",
+          "required": true,
+          "title": "Style name",
+          "type": "text"
+        },
+        {
+          "id": "collection",
+          "required": true,
+          "title": "Collection",
+          "type": "text"
+        },
+        {
+          "id": "supplier_id",
+          "required": true,
+          "ref": "property.supplier-id"
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/objects/product.md",
+      "body": "# Product style\n\nThe design of a shoe, across its sizes and colourways.\n\nThis is a concept definition, not a list of live business records.",
+      "raw": "---\nschema_version: 1\nid: product\nkind: object\ntitle: Product style\nsummary: The design of a shoe, across its sizes and colourways.\ngroup: supply\nproperties:\n  - id: id\n    required: true\n    primary_key: true\n    ref: property.product-id\n  - id: name\n    required: true\n    title: Style name\n    type: text\n  - id: collection\n    required: true\n    title: Collection\n    type: text\n  - id: supplier_id\n    required: true\n    ref: property.supplier-id\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Product style\n\nThe design of a shoe, across its sizes and colourways.\n\nThis is a concept definition, not a list of live business records.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "return",
+      "kind": "object",
+      "title": "Return",
+      "summary": "A request to return a purchased item.",
+      "group": "experience",
+      "properties": [
+        {
+          "id": "id",
+          "required": true,
+          "primary_key": true,
+          "title": "Return ID",
+          "type": "text"
+        },
+        {
+          "id": "name",
+          "required": true,
+          "title": "Return reference",
+          "type": "text"
+        },
+        {
+          "id": "order_line_id",
+          "required": true,
+          "title": "Order line ID",
+          "type": "text"
+        },
+        {
+          "id": "status",
+          "required": true,
+          "title": "Status",
+          "type": "text",
+          "description": "The lifecycle state of a return; independent of other objects' status fields."
+        },
+        {
+          "id": "reason",
+          "required": true,
+          "title": "Reason",
+          "type": "text"
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/objects/return.md",
+      "body": "# Return\n\nA request to return a purchased item.\n\nThis is a concept definition, not a list of live business records.",
+      "raw": "---\nschema_version: 1\nid: return\nkind: object\ntitle: Return\nsummary: A request to return a purchased item.\ngroup: experience\nproperties:\n  - id: id\n    required: true\n    primary_key: true\n    title: Return ID\n    type: text\n  - id: name\n    required: true\n    title: Return reference\n    type: text\n  - id: order_line_id\n    required: true\n    title: Order line ID\n    type: text\n  - id: status\n    required: true\n    title: Status\n    type: text\n    description: The lifecycle state of a return; independent of other objects'\n      status fields.\n  - id: reason\n    required: true\n    title: Reason\n    type: text\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Return\n\nA request to return a purchased item.\n\nThis is a concept definition, not a list of live business records.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "shipment",
+      "kind": "object",
+      "title": "Shipment",
+      "summary": "A delivery carrying an order to a customer.",
+      "group": "sales",
+      "properties": [
+        {
+          "id": "id",
+          "required": true,
+          "primary_key": true,
+          "title": "Shipment ID",
+          "type": "text"
+        },
+        {
+          "id": "name",
+          "required": true,
+          "title": "Tracking reference",
+          "type": "text"
+        },
+        {
+          "id": "order_id",
+          "required": true,
+          "ref": "property.order-id"
+        },
+        {
+          "id": "status",
+          "required": true,
+          "title": "Status",
+          "type": "text",
+          "description": "The lifecycle state of a shipment; independent of other objects' status fields."
+        },
+        {
+          "id": "carrier",
+          "required": true,
+          "title": "Carrier",
+          "type": "text"
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/objects/shipment.md",
+      "body": "# Shipment\n\nA delivery carrying an order to a customer.\n\nThis is a concept definition, not a list of live business records.",
+      "raw": "---\nschema_version: 1\nid: shipment\nkind: object\ntitle: Shipment\nsummary: A delivery carrying an order to a customer.\ngroup: sales\nproperties:\n  - id: id\n    required: true\n    primary_key: true\n    title: Shipment ID\n    type: text\n  - id: name\n    required: true\n    title: Tracking reference\n    type: text\n  - id: order_id\n    required: true\n    ref: property.order-id\n  - id: status\n    required: true\n    title: Status\n    type: text\n    description: The lifecycle state of a shipment; independent of other objects'\n      status fields.\n  - id: carrier\n    required: true\n    title: Carrier\n    type: text\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Shipment\n\nA delivery carrying an order to a customer.\n\nThis is a concept definition, not a list of live business records.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "sku",
+      "kind": "object",
+      "title": "SKU",
+      "summary": "A sellable combination of style, colour and size.",
+      "group": "supply",
+      "properties": [
+        {
+          "id": "id",
+          "required": true,
+          "primary_key": true,
+          "ref": "property.sku-id"
+        },
+        {
+          "id": "name",
+          "required": true,
+          "title": "Variant name",
+          "type": "text"
+        },
+        {
+          "id": "product_id",
+          "required": true,
+          "ref": "property.product-id"
+        },
+        {
+          "id": "size",
+          "required": true,
+          "title": "UK size",
+          "type": "number"
+        },
+        {
+          "id": "colour",
+          "required": true,
+          "title": "Colour",
+          "type": "text"
+        },
+        {
+          "id": "price",
+          "required": true,
+          "title": "Price · GBP",
+          "type": "number"
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/objects/sku.md",
+      "body": "# SKU\n\nA sellable combination of style, colour and size.\n\nThis is a concept definition, not a list of live business records.",
+      "raw": "---\nschema_version: 1\nid: sku\nkind: object\ntitle: SKU\nsummary: A sellable combination of style, colour and size.\ngroup: supply\nproperties:\n  - id: id\n    required: true\n    primary_key: true\n    ref: property.sku-id\n  - id: name\n    required: true\n    title: Variant name\n    type: text\n  - id: product_id\n    required: true\n    ref: property.product-id\n  - id: size\n    required: true\n    title: UK size\n    type: number\n  - id: colour\n    required: true\n    title: Colour\n    type: text\n  - id: price\n    required: true\n    title: Price · GBP\n    type: number\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# SKU\n\nA sellable combination of style, colour and size.\n\nThis is a concept definition, not a list of live business records.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "supplier",
+      "kind": "object",
+      "title": "Supplier",
+      "summary": "The companies that make and supply the footwear.",
+      "group": "supply",
+      "properties": [
+        {
+          "id": "id",
+          "required": true,
+          "primary_key": true,
+          "ref": "property.supplier-id"
+        },
+        {
+          "id": "name",
+          "required": true,
+          "title": "Company name",
+          "type": "text"
+        },
+        {
+          "id": "country",
+          "required": true,
+          "title": "Country",
+          "type": "text"
+        },
+        {
+          "id": "lead_days",
+          "required": true,
+          "title": "Lead time · days",
+          "type": "number"
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/objects/supplier.md",
+      "body": "# Supplier\n\nThe companies that make and supply the footwear.\n\nThis is a concept definition, not a list of live business records.",
+      "raw": "---\nschema_version: 1\nid: supplier\nkind: object\ntitle: Supplier\nsummary: The companies that make and supply the footwear.\ngroup: supply\nproperties:\n  - id: id\n    required: true\n    primary_key: true\n    ref: property.supplier-id\n  - id: name\n    required: true\n    title: Company name\n    type: text\n  - id: country\n    required: true\n    title: Country\n    type: text\n  - id: lead_days\n    required: true\n    title: Lead time · days\n    type: number\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Supplier\n\nThe companies that make and supply the footwear.\n\nThis is a concept definition, not a list of live business records.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "property.customer-id",
+      "kind": "property",
+      "title": "Customer ID",
+      "summary": "The identifier of the referenced customer.",
+      "data_type": "text",
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/properties/property.customer-id.md",
+      "body": "# Customer ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.",
+      "raw": "---\nschema_version: 1\nid: property.customer-id\nkind: property\ntitle: Customer ID\nsummary: The identifier of the referenced customer.\ndata_type: text\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Customer ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "property.order-id",
+      "kind": "property",
+      "title": "Order ID",
+      "summary": "The identifier of the referenced order.",
+      "data_type": "text",
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/properties/property.order-id.md",
+      "body": "# Order ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.",
+      "raw": "---\nschema_version: 1\nid: property.order-id\nkind: property\ntitle: Order ID\nsummary: The identifier of the referenced order.\ndata_type: text\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Order ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "property.product-id",
+      "kind": "property",
+      "title": "Style ID",
+      "summary": "The identifier of the referenced style.",
+      "data_type": "text",
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/properties/property.product-id.md",
+      "body": "# Style ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.",
+      "raw": "---\nschema_version: 1\nid: property.product-id\nkind: property\ntitle: Style ID\nsummary: The identifier of the referenced style.\ndata_type: text\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Style ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "property.sku-id",
+      "kind": "property",
+      "title": "SKU ID",
+      "summary": "The stable identifier of a SKU, reused wherever that SKU is referenced.",
+      "data_type": "text",
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/properties/property.sku-id.md",
+      "body": "# SKU ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.",
+      "raw": "---\nschema_version: 1\nid: property.sku-id\nkind: property\ntitle: SKU ID\nsummary: The stable identifier of a SKU, reused wherever that SKU is referenced.\ndata_type: text\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# SKU ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "property.supplier-id",
+      "kind": "property",
+      "title": "Supplier ID",
+      "summary": "The identifier of the referenced supplier.",
+      "data_type": "text",
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/properties/property.supplier-id.md",
+      "body": "# Supplier ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.",
+      "raw": "---\nschema_version: 1\nid: property.supplier-id\nkind: property\ntitle: Supplier ID\nsummary: The identifier of the referenced supplier.\ndata_type: text\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Supplier ID\n\nA stable identifier shared by the owning object and references to it. Requiredness and primary-key status belong to each object's binding.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "customer-orders",
+      "kind": "relationship",
+      "title": "places",
+      "summary": "Customer places order.",
+      "from": "customer",
+      "to": "order",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "order",
+        "property": "customer_id",
+        "target_object": "customer",
+        "target_property": "id"
+      },
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/relationships/customer-orders.md",
+      "body": "# Customer → Order\n\nCustomer places order.\n\nThe order.customer_id field references customer.id. This defines the connection; actual records remain in the operational system.",
+      "raw": "---\nschema_version: 1\nid: customer-orders\nkind: relationship\ntitle: places\nsummary: Customer places order.\nfrom: customer\nto: order\ncardinality: one-to-many\nbacking:\n  object: order\n  property: customer_id\n  target_object: customer\n  target_property: id\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Customer → Order\n\nCustomer places order.\n\nThe order.customer_id field references customer.id. This defines the connection; actual records remain in the operational system.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "line-sku",
+      "kind": "relationship",
+      "title": "purchases",
+      "summary": "An order line references the SKU being purchased.",
+      "from": "order-line",
+      "to": "sku",
+      "cardinality": "many-to-one",
+      "backing": {
+        "object": "order-line",
+        "property": "sku_id",
+        "target_object": "sku",
+        "target_property": "id"
+      },
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/relationships/line-sku.md",
+      "body": "# Order line → SKU\n\nAn order line references the SKU being purchased.\n\nThe order-line.sku_id field references sku.id. This defines the connection; actual records remain in the operational system.",
+      "raw": "---\nschema_version: 1\nid: line-sku\nkind: relationship\ntitle: purchases\nsummary: An order line references the SKU being purchased.\nfrom: order-line\nto: sku\ncardinality: many-to-one\nbacking:\n  object: order-line\n  property: sku_id\n  target_object: sku\n  target_property: id\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Order line → SKU\n\nAn order line references the SKU being purchased.\n\nThe order-line.sku_id field references sku.id. This defines the connection; actual records remain in the operational system.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "order-lines",
+      "kind": "relationship",
+      "title": "contains",
+      "summary": "Order contains order line.",
+      "from": "order",
+      "to": "order-line",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "order-line",
+        "property": "order_id",
+        "target_object": "order",
+        "target_property": "id"
+      },
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/relationships/order-lines.md",
+      "body": "# Order → Order line\n\nOrder contains order line.\n\nThe order-line.order_id field references order.id. This defines the connection; actual records remain in the operational system.",
+      "raw": "---\nschema_version: 1\nid: order-lines\nkind: relationship\ntitle: contains\nsummary: Order contains order line.\nfrom: order\nto: order-line\ncardinality: one-to-many\nbacking:\n  object: order-line\n  property: order_id\n  target_object: order\n  target_property: id\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Order → Order line\n\nOrder contains order line.\n\nThe order-line.order_id field references order.id. This defines the connection; actual records remain in the operational system.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "order-shipment",
+      "kind": "relationship",
+      "title": "fulfilled by",
+      "summary": "Order fulfilled by shipment.",
+      "from": "order",
+      "to": "shipment",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "shipment",
+        "property": "order_id",
+        "target_object": "order",
+        "target_property": "id"
+      },
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/relationships/order-shipment.md",
+      "body": "# Order → Shipment\n\nOrder fulfilled by shipment.\n\nThe shipment.order_id field references order.id. This defines the connection; actual records remain in the operational system.",
+      "raw": "---\nschema_version: 1\nid: order-shipment\nkind: relationship\ntitle: fulfilled by\nsummary: Order fulfilled by shipment.\nfrom: order\nto: shipment\ncardinality: one-to-many\nbacking:\n  object: shipment\n  property: order_id\n  target_object: order\n  target_property: id\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Order → Shipment\n\nOrder fulfilled by shipment.\n\nThe shipment.order_id field references order.id. This defines the connection; actual records remain in the operational system.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "product-sku",
+      "kind": "relationship",
+      "title": "has variants",
+      "summary": "Product style has variants sku.",
+      "from": "product",
+      "to": "sku",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "sku",
+        "property": "product_id",
+        "target_object": "product",
+        "target_property": "id"
+      },
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/relationships/product-sku.md",
+      "body": "# Product style → SKU\n\nProduct style has variants sku.\n\nThe sku.product_id field references product.id. This defines the connection; actual records remain in the operational system.",
+      "raw": "---\nschema_version: 1\nid: product-sku\nkind: relationship\ntitle: has variants\nsummary: Product style has variants sku.\nfrom: product\nto: sku\ncardinality: one-to-many\nbacking:\n  object: sku\n  property: product_id\n  target_object: product\n  target_property: id\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Product style → SKU\n\nProduct style has variants sku.\n\nThe sku.product_id field references product.id. This defines the connection; actual records remain in the operational system.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "return-line",
+      "kind": "relationship",
+      "title": "returns",
+      "summary": "Return returns order line.",
+      "from": "return",
+      "to": "order-line",
+      "cardinality": "many-to-one",
+      "backing": {
+        "object": "return",
+        "property": "order_line_id",
+        "target_object": "order-line",
+        "target_property": "id"
+      },
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/relationships/return-line.md",
+      "body": "# Return → Order line\n\nReturn returns order line.\n\nThe return.order_line_id field references order-line.id. This defines the connection; actual records remain in the operational system.",
+      "raw": "---\nschema_version: 1\nid: return-line\nkind: relationship\ntitle: returns\nsummary: Return returns order line.\nfrom: return\nto: order-line\ncardinality: many-to-one\nbacking:\n  object: return\n  property: order_line_id\n  target_object: order-line\n  target_property: id\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Return → Order line\n\nReturn returns order line.\n\nThe return.order_line_id field references order-line.id. This defines the connection; actual records remain in the operational system.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "sku-inventory",
+      "kind": "relationship",
+      "title": "has stock",
+      "summary": "SKU has stock inventory item.",
+      "from": "sku",
+      "to": "inventory",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "inventory",
+        "property": "sku_id",
+        "target_object": "sku",
+        "target_property": "id"
+      },
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/relationships/sku-inventory.md",
+      "body": "# SKU → Inventory item\n\nSKU has stock inventory item.\n\nThe inventory.sku_id field references sku.id. This defines the connection; actual records remain in the operational system.",
+      "raw": "---\nschema_version: 1\nid: sku-inventory\nkind: relationship\ntitle: has stock\nsummary: SKU has stock inventory item.\nfrom: sku\nto: inventory\ncardinality: one-to-many\nbacking:\n  object: inventory\n  property: sku_id\n  target_object: sku\n  target_property: id\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# SKU → Inventory item\n\nSKU has stock inventory item.\n\nThe inventory.sku_id field references sku.id. This defines the connection; actual records remain in the operational system.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "supplier-product",
+      "kind": "relationship",
+      "title": "supplies",
+      "summary": "Supplier supplies product style.",
+      "from": "supplier",
+      "to": "product",
+      "cardinality": "one-to-many",
+      "backing": {
+        "object": "product",
+        "property": "supplier_id",
+        "target_object": "supplier",
+        "target_property": "id"
+      },
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier footwear prototype; illustrative example only."
+      ],
+      "source": "business-map/relationships/supplier-product.md",
+      "body": "# Supplier → Product style\n\nSupplier supplies product style.\n\nThe product.supplier_id field references supplier.id. This defines the connection; actual records remain in the operational system.",
+      "raw": "---\nschema_version: 1\nid: supplier-product\nkind: relationship\ntitle: supplies\nsummary: Supplier supplies product style.\nfrom: supplier\nto: product\ncardinality: one-to-many\nbacking:\n  object: product\n  property: supplier_id\n  target_object: supplier\n  target_property: id\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - Earlier footwear prototype; illustrative example only.\n---\n\n# Supplier → Product style\n\nSupplier supplies product style.\n\nThe product.supplier_id field references supplier.id. This defines the connection; actual records remain in the operational system.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "source.customer",
+      "kind": "source",
+      "title": "Customer",
+      "summary": "Where AI finds customers.",
+      "object": "customer",
+      "primary": {
+        "tool": "shopify",
+        "reads": "Customers"
+      },
+      "also": [
+        {
+          "tool": "hubspot",
+          "reads": "Contacts"
+        },
+        {
+          "tool": "posthog",
+          "reads": "Persons"
+        }
+      ],
+      "suggested": [],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-12-02",
+      "sources": [
+        "Illustrative example only."
+      ],
+      "source": "intelligence/sources/customer.md",
+      "body": "Match Shopify customers to HubSpot contacts by email. Don't return email addresses unless asked.",
+      "raw": "---\nschema_version: 1\nid: source.customer\nkind: source\ntitle: Customer\nsummary: Where AI finds customers.\nobject: customer\nprimary:\n  tool: shopify\n  reads: Customers\nalso:\n  - tool: hubspot\n    reads: Contacts\n  - tool: posthog\n    reads: Persons\nsuggested: []\nstatus: draft\nowner: null\nupdated: 2026-12-02\nsources:\n  - Illustrative example only.\n---\n\nMatch Shopify customers to HubSpot contacts by email. Don't return email addresses unless asked.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "source.inventory",
+      "kind": "source",
+      "title": "Inventory item",
+      "summary": "Where AI finds inventory.",
+      "object": "inventory",
+      "primary": {
+        "tool": "shopify",
+        "reads": "Inventory levels"
+      },
+      "also": [],
+      "suggested": [
+        {
+          "tool": "xero",
+          "reads": "Items",
+          "role": "also",
+          "reason": "Xero tracks item costs that match inventory items."
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-12-02",
+      "sources": [
+        "Illustrative example only."
+      ],
+      "source": "intelligence/sources/inventory.md",
+      "body": "",
+      "raw": "---\nschema_version: 1\nid: source.inventory\nkind: source\ntitle: Inventory item\nsummary: Where AI finds inventory.\nobject: inventory\nprimary:\n  tool: shopify\n  reads: Inventory levels\nalso: []\nsuggested:\n  - tool: xero\n    reads: Items\n    role: also\n    reason: Xero tracks item costs that match inventory items.\nstatus: draft\nowner: null\nupdated: 2026-12-02\nsources:\n  - Illustrative example only.\n---\n\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "source.order-line",
+      "kind": "source",
+      "title": "Order line",
+      "summary": "Where AI finds order lines.",
+      "object": "order-line",
+      "primary": {
+        "tool": "shopify",
+        "reads": "Order line items"
+      },
+      "also": [],
+      "suggested": [],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-12-02",
+      "sources": [
+        "Illustrative example only."
+      ],
+      "source": "intelligence/sources/order-line.md",
+      "body": "",
+      "raw": "---\nschema_version: 1\nid: source.order-line\nkind: source\ntitle: Order line\nsummary: Where AI finds order lines.\nobject: order-line\nprimary:\n  tool: shopify\n  reads: Order line items\nalso: []\nsuggested: []\nstatus: draft\nowner: null\nupdated: 2026-12-02\nsources:\n  - Illustrative example only.\n---\n\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "source.order",
+      "kind": "source",
+      "title": "Order",
+      "summary": "Where AI finds orders.",
+      "object": "order",
+      "primary": {
+        "tool": "shopify",
+        "reads": "Orders"
+      },
+      "also": [
+        {
+          "tool": "xero",
+          "reads": "Invoices"
+        }
+      ],
+      "suggested": [],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-12-02",
+      "sources": [
+        "Illustrative example only."
+      ],
+      "source": "intelligence/sources/order.md",
+      "body": "Exclude test and cancelled orders when counting revenue.",
+      "raw": "---\nschema_version: 1\nid: source.order\nkind: source\ntitle: Order\nsummary: Where AI finds orders.\nobject: order\nprimary:\n  tool: shopify\n  reads: Orders\nalso:\n  - tool: xero\n    reads: Invoices\nsuggested: []\nstatus: draft\nowner: null\nupdated: 2026-12-02\nsources:\n  - Illustrative example only.\n---\n\nExclude test and cancelled orders when counting revenue.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "source.product",
+      "kind": "source",
+      "title": "Product style",
+      "summary": "Where AI finds product styles.",
+      "object": "product",
+      "primary": {
+        "tool": "shopify",
+        "reads": "Products"
+      },
+      "also": [],
+      "suggested": [],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-12-02",
+      "sources": [
+        "Illustrative example only."
+      ],
+      "source": "intelligence/sources/product.md",
+      "body": "",
+      "raw": "---\nschema_version: 1\nid: source.product\nkind: source\ntitle: Product style\nsummary: Where AI finds product styles.\nobject: product\nprimary:\n  tool: shopify\n  reads: Products\nalso: []\nsuggested: []\nstatus: draft\nowner: null\nupdated: 2026-12-02\nsources:\n  - Illustrative example only.\n---\n\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "source.return",
+      "kind": "source",
+      "title": "Return",
+      "summary": "Where AI finds returns.",
+      "object": "return",
+      "primary": null,
+      "also": [],
+      "suggested": [
+        {
+          "tool": "shopify",
+          "reads": "Refunds",
+          "role": "primary",
+          "reason": "Shopify has a Refund record with order, reason and amount."
+        }
+      ],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-12-02",
+      "sources": [
+        "Illustrative example only."
+      ],
+      "source": "intelligence/sources/return.md",
+      "body": "",
+      "raw": "---\nschema_version: 1\nid: source.return\nkind: source\ntitle: Return\nsummary: Where AI finds returns.\nobject: return\nprimary: null\nalso: []\nsuggested:\n  - tool: shopify\n    reads: Refunds\n    role: primary\n    reason: Shopify has a Refund record with order, reason and amount.\nstatus: draft\nowner: null\nupdated: 2026-12-02\nsources:\n  - Illustrative example only.\n---\n\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "source.shipment",
+      "kind": "source",
+      "title": "Shipment",
+      "summary": "Where AI finds shipments.",
+      "object": "shipment",
+      "primary": {
+        "tool": "shopify",
+        "reads": "Fulfillments"
+      },
+      "also": [],
+      "suggested": [],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-12-02",
+      "sources": [
+        "Illustrative example only."
+      ],
+      "source": "intelligence/sources/shipment.md",
+      "body": "",
+      "raw": "---\nschema_version: 1\nid: source.shipment\nkind: source\ntitle: Shipment\nsummary: Where AI finds shipments.\nobject: shipment\nprimary:\n  tool: shopify\n  reads: Fulfillments\nalso: []\nsuggested: []\nstatus: draft\nowner: null\nupdated: 2026-12-02\nsources:\n  - Illustrative example only.\n---\n\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "source.sku",
+      "kind": "source",
+      "title": "SKU",
+      "summary": "Where AI finds sku records.",
+      "object": "sku",
+      "primary": {
+        "tool": "hubspot",
+        "reads": "Product variants"
+      },
+      "also": [],
+      "suggested": [],
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-12-02",
+      "sources": [
+        "Illustrative example only."
+      ],
+      "source": "intelligence/sources/sku.md",
+      "body": "",
+      "raw": "---\nschema_version: 1\nid: source.sku\nkind: source\ntitle: SKU\nsummary: Where AI finds sku records.\nobject: sku\nprimary:\n  tool: hubspot\n  reads: Product variants\nalso: []\nsuggested: []\nstatus: draft\nowner: null\nupdated: 2026-12-02\nsources:\n  - Illustrative example only.\n---\n\n\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns",
+      "kind": "process",
+      "title": "Returns & refunds",
+      "summary": "From a customer return request to a checked item and a resolved refund.",
+      "owner": "Customer experience lead",
+      "object": "return",
+      "state_property": "status",
+      "tools": [],
+      "related_objects": [
+        "customer",
+        "order",
+        "order-line",
+        "sku",
+        "inventory"
+      ],
+      "purpose": "Resolve footwear returns consistently, retaining evidence of eligibility, inspection and the refund decision.",
+      "trigger": {
+        "kind": "manual",
+        "description": "A customer requests a return against an order line."
+      },
+      "prerequisites": "Match the return to its order line and SKU. Confirm proof of purchase and the applicable returns policy.",
+      "exceptions": "Escalate missing proof of purchase, worn items, suspected fraud and disputed decisions to the customer experience lead. Do not issue a second refund for the same return.",
+      "controls": "Retain the approval note, inspection evidence and refund reference. Reconcile refunds to order lines. Automation steps are proposals, not enabled integrations.",
+      "clarification": "The source flow approves a return before warehouse inspection, while the linked Approve return action describes approval after inspection. Confirm the intended approval point before execution.",
+      "entry": "returns.confirm-request",
+      "steps": [
+        "returns.confirm-request",
+        "returns.review-return",
+        "returns.approve-return",
+        "returns.return-instructions",
+        "returns.inspect-item",
+        "returns.record-disposition",
+        "returns.issue-refund",
+        "returns.close-case",
+        "returns.decline-return",
+        "returns.needs-input"
+      ],
+      "transitions": [
+        {
+          "from": "returns.confirm-request",
+          "outcome": "complete",
+          "to": "returns.review-return"
+        },
+        {
+          "from": "returns.review-return",
+          "outcome": "eligible",
+          "to": "returns.approve-return"
+        },
+        {
+          "from": "returns.review-return",
+          "outcome": "not-eligible",
+          "to": "returns.decline-return"
+        },
+        {
+          "from": "returns.review-return",
+          "outcome": "needs-input",
+          "to": "returns.needs-input"
+        },
+        {
+          "from": "returns.approve-return",
+          "outcome": "complete",
+          "to": "returns.return-instructions"
+        },
+        {
+          "from": "returns.return-instructions",
+          "outcome": "complete",
+          "to": "returns.inspect-item"
+        },
+        {
+          "from": "returns.inspect-item",
+          "outcome": "complete",
+          "to": "returns.record-disposition"
+        },
+        {
+          "from": "returns.record-disposition",
+          "outcome": "complete",
+          "to": "returns.issue-refund"
+        },
+        {
+          "from": "returns.issue-refund",
+          "outcome": "complete",
+          "to": "returns.close-case"
+        },
+        {
+          "from": "returns.needs-input",
+          "outcome": "resolved",
+          "to": "returns.review-return"
+        }
+      ],
+      "sipoc": {
+        "suppliers": [
+          {
+            "id": "customer-source",
+            "title": "Customer submitting the return",
+            "object": "customer"
+          },
+          {
+            "id": "fulfilment-team",
+            "title": "Order fulfilment team",
+            "object": "order"
+          }
+        ],
+        "inputs": [
+          {
+            "id": "return-information",
+            "title": "Return reason and proof of purchase",
+            "object": "return",
+            "supplied_by": [
+              "customer-source"
+            ]
+          },
+          {
+            "id": "purchased-variant",
+            "title": "Purchased size and colour",
+            "object": "sku",
+            "supplied_by": [
+              "fulfilment-team"
+            ]
+          },
+          {
+            "id": "original-line",
+            "title": "Original order line",
+            "object": "order-line",
+            "supplied_by": [
+              "fulfilment-team"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "resolved-return",
+            "title": "Resolved return and decision",
+            "object": "return",
+            "received_by": [
+              "customer-outcome",
+              "internal-teams"
+            ]
+          },
+          {
+            "id": "inventory-disposition",
+            "title": "Inventory disposition",
+            "object": "inventory",
+            "received_by": [
+              "internal-teams"
+            ]
+          }
+        ],
+        "customers": [
+          {
+            "id": "customer-outcome",
+            "title": "Customer receiving the outcome",
+            "object": "customer"
+          },
+          {
+            "id": "internal-teams",
+            "title": "Finance and warehouse teams",
+            "object": null
+          }
+        ]
+      },
+      "status": "draft",
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/process.md",
+      "body": "This draft adapts the earlier returns process into activity-based steps. Process steps, branches and procedures share one maintained definition.\n\nSupplier/input and output/recipient associations are explicit modelling interpretations of the original SIPOC cards. The escalation route is represented as a human-input step returning to review. Customer support owns case closure as described in the original SOP; finance retains the refund confirmation. These mappings should be reviewed with the business.\n\nNo workflow is executed by this definition. The refund automation remains a proposal.",
+      "raw": "---\nschema_version: 1\nid: returns\nkind: process\ntitle: Returns & refunds\nsummary: From a customer return request to a checked item and a resolved refund.\nowner: Customer experience lead\nobject: return\nstate_property: status\ntools: []\nrelated_objects:\n  - customer\n  - order\n  - order-line\n  - sku\n  - inventory\npurpose: Resolve footwear returns consistently, retaining evidence of\n  eligibility, inspection and the refund decision.\ntrigger:\n  kind: manual\n  description: A customer requests a return against an order line.\nprerequisites: Match the return to its order line and SKU. Confirm proof of\n  purchase and the applicable returns policy.\nexceptions: Escalate missing proof of purchase, worn items, suspected fraud and\n  disputed decisions to the customer experience lead. Do not issue a second\n  refund for the same return.\ncontrols: Retain the approval note, inspection evidence and refund reference.\n  Reconcile refunds to order lines. Automation steps are proposals, not enabled\n  integrations.\nclarification: The source flow approves a return before warehouse inspection,\n  while the linked Approve return action describes approval after inspection.\n  Confirm the intended approval point before execution.\nentry: returns.confirm-request\nsteps:\n  - returns.confirm-request\n  - returns.review-return\n  - returns.approve-return\n  - returns.return-instructions\n  - returns.inspect-item\n  - returns.record-disposition\n  - returns.issue-refund\n  - returns.close-case\n  - returns.decline-return\n  - returns.needs-input\ntransitions:\n  - from: returns.confirm-request\n    outcome: complete\n    to: returns.review-return\n  - from: returns.review-return\n    outcome: eligible\n    to: returns.approve-return\n  - from: returns.review-return\n    outcome: not-eligible\n    to: returns.decline-return\n  - from: returns.review-return\n    outcome: needs-input\n    to: returns.needs-input\n  - from: returns.approve-return\n    outcome: complete\n    to: returns.return-instructions\n  - from: returns.return-instructions\n    outcome: complete\n    to: returns.inspect-item\n  - from: returns.inspect-item\n    outcome: complete\n    to: returns.record-disposition\n  - from: returns.record-disposition\n    outcome: complete\n    to: returns.issue-refund\n  - from: returns.issue-refund\n    outcome: complete\n    to: returns.close-case\n  - from: returns.needs-input\n    outcome: resolved\n    to: returns.review-return\nsipoc:\n  suppliers:\n    - id: customer-source\n      title: Customer submitting the return\n      object: customer\n    - id: fulfilment-team\n      title: Order fulfilment team\n      object: order\n  inputs:\n    - id: return-information\n      title: Return reason and proof of purchase\n      object: return\n      supplied_by:\n        - customer-source\n    - id: purchased-variant\n      title: Purchased size and colour\n      object: sku\n      supplied_by:\n        - fulfilment-team\n    - id: original-line\n      title: Original order line\n      object: order-line\n      supplied_by:\n        - fulfilment-team\n  outputs:\n    - id: resolved-return\n      title: Resolved return and decision\n      object: return\n      received_by:\n        - customer-outcome\n        - internal-teams\n    - id: inventory-disposition\n      title: Inventory disposition\n      object: inventory\n      received_by:\n        - internal-teams\n  customers:\n    - id: customer-outcome\n      title: Customer receiving the outcome\n      object: customer\n    - id: internal-teams\n      title: Finance and warehouse teams\n      object: null\nstatus: draft\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nThis draft adapts the earlier returns process into activity-based steps. Process steps, branches and procedures share one maintained definition.\n\nSupplier/input and output/recipient associations are explicit modelling interpretations of the original SIPOC cards. The escalation route is represented as a human-input step returning to review. Customer support owns case closure as described in the original SOP; finance retains the refund confirmation. These mappings should be reviewed with the business.\n\nNo workflow is executed by this definition. The refund automation remains a proposal.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.approve-return",
+      "kind": "process-step",
+      "title": "Approve return",
+      "summary": "Apply the existing approval action for an eligible request.",
+      "step_type": "action",
+      "responsible": "Customer support",
+      "inputs": [],
+      "outputs": [],
+      "outcomes": [
+        "complete"
+      ],
+      "evidence": [],
+      "action": "approve-return",
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/approve-return.md",
+      "body": "Use the linked Approve return definition for the selected return. Retain the approval note. The original process and action disagree about whether inspection happens before this approval; resolve that question before execution.",
+      "raw": "---\nschema_version: 1\nid: returns.approve-return\nkind: process-step\ntitle: Approve return\nsummary: Apply the existing approval action for an eligible request.\nstep_type: action\nresponsible: Customer support\ninputs: []\noutputs: []\noutcomes:\n  - complete\nevidence: []\naction: approve-return\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nUse the linked Approve return definition for the selected return. Retain the approval note. The original process and action disagree about whether inspection happens before this approval; resolve that question before execution.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.close-case",
+      "kind": "process-step",
+      "title": "Notify customer and close",
+      "summary": "Communicate the outcome and close the case.",
+      "step_type": "task",
+      "responsible": "Customer support",
+      "inputs": [],
+      "outputs": [
+        "resolved-return"
+      ],
+      "outcomes": [],
+      "evidence": [],
+      "action": null,
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/close-case.md",
+      "body": "Record the refund reference and notify the customer. Customer support informs the customer and closes the case.",
+      "raw": "---\nschema_version: 1\nid: returns.close-case\nkind: process-step\ntitle: Notify customer and close\nsummary: Communicate the outcome and close the case.\nstep_type: task\nresponsible: Customer support\ninputs: []\noutputs:\n  - resolved-return\noutcomes: []\nevidence: []\naction: null\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nRecord the refund reference and notify the customer. Customer support informs the customer and closes the case.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.confirm-request",
+      "kind": "process-step",
+      "title": "Confirm the request",
+      "summary": "Establish the purchase and the reason for the return.",
+      "step_type": "task",
+      "responsible": "Customer support",
+      "inputs": [
+        "return-information",
+        "purchased-variant",
+        "original-line"
+      ],
+      "outputs": [],
+      "outcomes": [
+        "complete"
+      ],
+      "evidence": [],
+      "action": null,
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/confirm-request.md",
+      "body": "Confirm the order line, reason and customer contact. Verify the order, item, size and reason. Match the return to its order line and SKU, and confirm proof of purchase and the applicable returns policy.",
+      "raw": "---\nschema_version: 1\nid: returns.confirm-request\nkind: process-step\ntitle: Confirm the request\nsummary: Establish the purchase and the reason for the return.\nstep_type: task\nresponsible: Customer support\ninputs:\n  - return-information\n  - purchased-variant\n  - original-line\noutputs: []\noutcomes:\n  - complete\nevidence: []\naction: null\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nConfirm the order line, reason and customer contact. Verify the order, item, size and reason. Match the return to its order line and SKU, and confirm proof of purchase and the applicable returns policy.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.decline-return",
+      "kind": "process-step",
+      "title": "Explain the declined return",
+      "summary": "Communicate the decision and escalation route.",
+      "step_type": "task",
+      "responsible": "Customer support",
+      "inputs": [],
+      "outputs": [
+        "resolved-return"
+      ],
+      "outcomes": [],
+      "evidence": [],
+      "action": null,
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/decline-return.md",
+      "body": "Explain the decision and the escalation route.",
+      "raw": "---\nschema_version: 1\nid: returns.decline-return\nkind: process-step\ntitle: Explain the declined return\nsummary: Communicate the decision and escalation route.\nstep_type: task\nresponsible: Customer support\ninputs: []\noutputs:\n  - resolved-return\noutcomes: []\nevidence: []\naction: null\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nExplain the decision and the escalation route.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.inspect-item",
+      "kind": "process-step",
+      "title": "Inspect item",
+      "summary": "Check the returned footwear against the purchase.",
+      "step_type": "task",
+      "responsible": "Warehouse team",
+      "inputs": [
+        "purchased-variant",
+        "original-line"
+      ],
+      "outputs": [],
+      "outcomes": [
+        "complete"
+      ],
+      "evidence": [
+        {
+          "id": "inspection",
+          "title": "Inspection evidence",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "action": null,
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/inspect-item.md",
+      "body": "Match the SKU and size; inspect wear, damage and packaging. Warehouse staff receive and inspect the shoes, packaging and SKU.",
+      "raw": "---\nschema_version: 1\nid: returns.inspect-item\nkind: process-step\ntitle: Inspect item\nsummary: Check the returned footwear against the purchase.\nstep_type: task\nresponsible: Warehouse team\ninputs:\n  - purchased-variant\n  - original-line\noutputs: []\noutcomes:\n  - complete\nevidence:\n  - id: inspection\n    title: Inspection evidence\n    type: text\n    required: true\naction: null\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nMatch the SKU and size; inspect wear, damage and packaging. Warehouse staff receive and inspect the shoes, packaging and SKU.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.issue-refund",
+      "kind": "process-step",
+      "title": "Issue refund",
+      "summary": "Resolve the refund after the inspection decision.",
+      "step_type": "automation-proposal",
+      "responsible": "Finance team",
+      "inputs": [
+        "original-line"
+      ],
+      "outputs": [],
+      "outcomes": [
+        "complete"
+      ],
+      "evidence": [
+        {
+          "id": "refund-reference",
+          "title": "Refund reference",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "action": null,
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/issue-refund.md",
+      "body": "Proposed automation: issue a refund only after approved inspection. Requires a payment integration and approval policy. Finance confirms the refund amount and payment reference. Reconcile refunds to order lines. Do not issue a second refund for the same return.",
+      "raw": "---\nschema_version: 1\nid: returns.issue-refund\nkind: process-step\ntitle: Issue refund\nsummary: Resolve the refund after the inspection decision.\nstep_type: automation-proposal\nresponsible: Finance team\ninputs:\n  - original-line\noutputs: []\noutcomes:\n  - complete\nevidence:\n  - id: refund-reference\n    title: Refund reference\n    type: text\n    required: true\naction: null\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nProposed automation: issue a refund only after approved inspection. Requires a payment integration and approval policy. Finance confirms the refund amount and payment reference. Reconcile refunds to order lines. Do not issue a second refund for the same return.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.needs-input",
+      "kind": "process-step",
+      "title": "Resolve an exception",
+      "summary": "Request a human decision on an exceptional return.",
+      "step_type": "human-input",
+      "responsible": "Customer experience lead",
+      "inputs": [],
+      "outputs": [],
+      "outcomes": [
+        "resolved"
+      ],
+      "evidence": [
+        {
+          "id": "clarification",
+          "title": "Clarification or escalation decision",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "action": null,
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/needs-input.md",
+      "body": "Resolve missing proof of purchase, worn items, suspected fraud or a disputed decision. Return the case to eligibility review after clarification.",
+      "raw": "---\nschema_version: 1\nid: returns.needs-input\nkind: process-step\ntitle: Resolve an exception\nsummary: Request a human decision on an exceptional return.\nstep_type: human-input\nresponsible: Customer experience lead\ninputs: []\noutputs: []\noutcomes:\n  - resolved\nevidence:\n  - id: clarification\n    title: Clarification or escalation decision\n    type: text\n    required: true\naction: null\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nResolve missing proof of purchase, worn items, suspected fraud or a disputed decision. Return the case to eligibility review after clarification.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.record-disposition",
+      "kind": "process-step",
+      "title": "Record inventory disposition",
+      "summary": "Decide whether the item can return to sellable stock.",
+      "step_type": "task",
+      "responsible": "Warehouse team",
+      "inputs": [],
+      "outputs": [
+        "inventory-disposition"
+      ],
+      "outcomes": [
+        "complete"
+      ],
+      "evidence": [
+        {
+          "id": "disposition",
+          "title": "Inventory disposition",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "action": null,
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/record-disposition.md",
+      "body": "Record the inspection evidence and disposition. Record whether the item can return to sellable stock.",
+      "raw": "---\nschema_version: 1\nid: returns.record-disposition\nkind: process-step\ntitle: Record inventory disposition\nsummary: Decide whether the item can return to sellable stock.\nstep_type: task\nresponsible: Warehouse team\ninputs: []\noutputs:\n  - inventory-disposition\noutcomes:\n  - complete\nevidence:\n  - id: disposition\n    title: Inventory disposition\n    type: text\n    required: true\naction: null\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nRecord the inspection evidence and disposition. Record whether the item can return to sellable stock.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.return-instructions",
+      "kind": "process-step",
+      "title": "Send return instructions",
+      "summary": "Arrange receipt of the return.",
+      "step_type": "task",
+      "responsible": "Warehouse team",
+      "inputs": [],
+      "outputs": [],
+      "outcomes": [
+        "complete"
+      ],
+      "evidence": [],
+      "action": null,
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/return-instructions.md",
+      "body": "Issue return instructions and await the parcel.",
+      "raw": "---\nschema_version: 1\nid: returns.return-instructions\nkind: process-step\ntitle: Send return instructions\nsummary: Arrange receipt of the return.\nstep_type: task\nresponsible: Warehouse team\ninputs: []\noutputs: []\noutcomes:\n  - complete\nevidence: []\naction: null\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nIssue return instructions and await the parcel.\n"
+    },
+    {
+      "schema_version": 1,
+      "id": "returns.review-return",
+      "kind": "process-step",
+      "title": "Review return",
+      "summary": "Assess eligibility and select an outcome.",
+      "step_type": "decision",
+      "responsible": "Customer support",
+      "inputs": [
+        "return-information",
+        "original-line"
+      ],
+      "outputs": [],
+      "outcomes": [
+        "eligible",
+        "not-eligible",
+        "needs-input"
+      ],
+      "evidence": [
+        {
+          "id": "decision-note",
+          "title": "Eligibility decision and supporting note",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "action": null,
+      "status": "draft",
+      "owner": null,
+      "updated": "2026-11-19",
+      "sources": [
+        "Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP (src/process-model.ts)."
+      ],
+      "source": "processes/returns/steps/review-return.md",
+      "body": "Check eligibility and record the inspection decision. Use the Approve return action only when the request qualifies. Escalate missing proof of purchase, worn items, suspected fraud and disputed decisions to the customer experience lead.",
+      "raw": "---\nschema_version: 1\nid: returns.review-return\nkind: process-step\ntitle: Review return\nsummary: Assess eligibility and select an outcome.\nstep_type: decision\nresponsible: Customer support\ninputs:\n  - return-information\n  - original-line\noutputs: []\noutcomes:\n  - eligible\n  - not-eligible\n  - needs-input\nevidence:\n  - id: decision-note\n    title: Eligibility decision and supporting note\n    type: text\n    required: true\naction: null\nstatus: draft\nowner: null\nupdated: 2026-11-19\nsources:\n  - \"Earlier Ontology Prototype: returns seed, process map, SIPOC and SOP\n    (src/process-model.ts).\"\n---\n\nCheck eligibility and record the inspection decision. Use the Approve return action only when the request qualifies. Escalate missing proof of purchase, worn items, suspected fraud and disputed decisions to the customer experience lead.\n"
+    }
+  ],
+  "revision": "d58465e124aa005eccce935f71ddba7fc36b33e1075416c4fbad3f8575a29493",
+  "layoutVersion": 1,
+  "agent": {
+    "company": "footwear-example",
+    "name": "Footwear example",
+    "entrypoint": "AGENTS.md",
+    "mode": "local-file-contracts",
+    "contextRevision": "d58465e124aa005eccce935f71ddba7fc36b33e1075416c4fbad3f8575a29493",
+    "revision": "d5dbd32073af2848c8c0ed3a0de3ff9b10e51fa3f584a4e041930024ebc1183e",
+    "stages": [
+      {
+        "number": 1,
+        "path": "01_understand",
+        "title": "Understand",
+        "contract": "_templates/work-item/01_understand/CONTEXT.md"
+      },
+      {
+        "number": 2,
+        "path": "02_work",
+        "title": "Work",
+        "contract": "_templates/work-item/02_work/CONTEXT.md"
+      },
+      {
+        "number": 3,
+        "path": "03_check",
+        "title": "Check",
+        "contract": "_templates/work-item/03_check/CONTEXT.md"
+      }
+    ],
+    "catalogs": [
+      {
+        "kind": "action",
+        "count": 2,
+        "path": ".control-station/generated/agent/action.md"
+      },
+      {
+        "kind": "group",
+        "count": 3,
+        "path": ".control-station/generated/agent/group.md"
+      },
+      {
+        "kind": "object",
+        "count": 9,
+        "path": ".control-station/generated/agent/object.md"
+      },
+      {
+        "kind": "process",
+        "count": 1,
+        "path": ".control-station/generated/agent/process.md"
+      },
+      {
+        "kind": "process-step",
+        "count": 10,
+        "path": ".control-station/generated/agent/process-step.md"
+      },
+      {
+        "kind": "property",
+        "count": 5,
+        "path": ".control-station/generated/agent/property.md"
+      },
+      {
+        "kind": "relationship",
+        "count": 8,
+        "path": ".control-station/generated/agent/relationship.md"
+      },
+      {
+        "kind": "source",
+        "count": 8,
+        "path": ".control-station/generated/agent/source.md"
+      }
+    ],
+    "work": [],
+    "gaps": [
+      "Company goals are not modelled; use the goal supplied with the task.",
+      "Activity shows recorded local work; external events are not connected yet.",
+      "Tool records describe usage; no external tool connections or execution permissions are supplied."
+    ],
+    "packetLimit": 24000,
+    "entryPrompt": "Open the Footwear example company workspace and read AGENTS.md. Run node _tools/agent.mjs start from that workspace. Follow its task route, load only the selected sources, and keep illustrative data separate from real assignments."
+  }
+}

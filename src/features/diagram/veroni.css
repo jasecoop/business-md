@@ -1,0 +1,208 @@
+.veroni-canvas {
+  background: #fff;
+  --xy-node-border-radius: 20px;
+}
+.veroni-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.veroni-canvas .react-flow__viewport {
+  z-index: 1;
+}
+.veroni-canvas .object-card,
+.veroni-canvas .map-group {
+  border: 0;
+  border-radius: 20px;
+  box-shadow: none;
+  background-color: var(--veroni-fill, #d1e4dc);
+  background-image: none;
+  color: #293b36;
+}
+.veroni-canvas .object-card {
+  width: 224px;
+  height: 128px;
+  padding: 16px;
+  --veroni-fill: color-mix(in srgb, var(--object-color) 22%, #f5f7f8);
+}
+.veroni-canvas .object-card-heading {
+  font-size: 16px;
+  letter-spacing: -0.45px;
+  line-height: 1.2;
+}
+.veroni-canvas .object-icon {
+  display: none;
+}
+.veroni-canvas .object-card p {
+  font-size: 10px;
+  margin: 9px 0;
+  line-height: 1.5;
+}
+.veroni-canvas .object-card-footer {
+  font-size: 9px;
+}
+.veroni-canvas .object-group-tag {
+  background: #ffffff55;
+  font-size: 8px;
+}
+.veroni-canvas .object-card.is-selected {
+  outline: 1.5px solid var(--object-color);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+.veroni-canvas .object-card.shows-properties {
+  padding: 10px 13px;
+}
+.veroni-canvas .shows-properties .object-card-heading {
+  font-size: 13px;
+}
+.veroni-canvas .react-flow__node-object {
+  border-radius: 20px;
+}
+.veroni-canvas .map-group {
+  --veroni-fill: color-mix(in srgb, var(--group-color) 22%, #f5f7f8);
+}
+.veroni-canvas .react-flow__handle {
+  width: 7px;
+  height: 7px;
+  border: 1.3px solid #181818;
+  background: white;
+  opacity: 0;
+}
+.veroni-canvas .react-flow__node:hover .react-flow__handle,
+.veroni-canvas .react-flow__node:focus-within .react-flow__handle {
+  opacity: 1;
+}
+.veroni-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 18px;
+  pointer-events: stroke;
+  touch-action: none;
+}
+.veroni-edge-module {
+  position: absolute;
+  pointer-events: all;
+}
+.veroni-link-label {
+  display: block;
+  border-radius: 20px;
+  background: #181818;
+  color: white;
+  border: 1px solid #181818;
+  font-family: inherit;
+  font-weight: 450;
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 7px 12px;
+  max-width: 170px;
+  overflow-wrap: anywhere;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.veroni-link-label:hover {
+  background: #303030;
+}
+.veroni-link-label:focus-visible {
+  outline: 2px solid #426de0;
+  outline-offset: 4px;
+}
+.veroni-link-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 196px;
+  background: white;
+  border: 1px solid #dfe4e9;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 8px 24px #243c421a;
+  display: grid;
+  gap: 8px;
+  color: #293139;
+  font-size: 11px;
+}
+.veroni-edge-module:has(.veroni-link-options) {
+  z-index: 5;
+}
+.veroni-link-options span {
+  font-size: 10px;
+  color: #747e87;
+}
+.veroni-link-options button {
+  padding: 6px;
+  border-radius: 6px;
+  background: #f1f3f4;
+  cursor: pointer;
+}
+.veroni-link-options button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.veroni-storage-warning {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: white;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: #934d37;
+  z-index: 5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .veroni-canvas * {
+    transition: none !important;
+  }
+}
+
+.veroni-link-label {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Only the surface lifts; fixed connection handles remain anchored to the grid. */
+.veroni-canvas .diagram-card-surface {
+  border-radius: 20px;
+  transform-origin: center;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms ease;
+}
+.veroni-canvas .react-flow__node:hover .diagram-card-surface {
+  box-shadow: 0 6px 16px #19282218;
+  transform: translateY(-2px) scale(1.015);
+}
+.veroni-canvas .react-flow__node.card-is-dragging {
+  z-index: 100 !important;
+}
+.veroni-canvas .react-flow__node.card-is-dragging .diagram-card-surface {
+  transform: rotate(var(--card-tilt, 10deg)) scale(1.06);
+  box-shadow: 0 16px 28px #19282228;
+}
+.veroni-canvas .react-flow__handle {
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.veroni-canvas .react-flow__node:focus-within:not(:hover) .react-flow__handle {
+  opacity: 0;
+}
+.veroni-canvas .react-flow__node:hover .react-flow__handle {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .veroni-canvas .diagram-card-surface,
+  .veroni-canvas .react-flow__node:hover .diagram-card-surface,
+  .veroni-canvas .react-flow__node.card-is-dragging .diagram-card-surface {
+    transform: none;
+    transition: none;
+  }
+}

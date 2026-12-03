@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Temporary beta landing page: how to start Business.md with Claude Code.
+     Edit freely. The prompt must match ONBOARDING.md. -->
+<title>Get started with Business.md</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one narrow column on Control Station's grid ground; a single card holds the prompt. */
+  :root {
+    --ground: #eef0ef;
+    --rule: #ffffff;
+    --surface: #ffffff;
+    --ink: #161a19;
+    --muted: #5d6763;
+    --line: #dde2e0;
+    --accent: #1f6b57;
+    --accent-ink: #ffffff;
+    --code-bg: #f4f6f5;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #121514; --rule: #1b1f1e; --surface: #181c1b; --ink: #e9eeec;
+      --muted: #9aa5a1; --line: #2a302e; --accent: #5cc3a5; --accent-ink: #0d1412;
+      --code-bg: #111413; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #121514; --rule: #1b1f1e; --surface: #181c1b; --ink: #e9eeec;
+    --muted: #9aa5a1; --line: #2a302e; --accent: #5cc3a5; --accent-ink: #0d1412;
+    --code-bg: #111413; color-scheme: dark;
+  }
+  body {
+    background-color: var(--ground);
+    background-image:
+      linear-gradient(to right, var(--rule) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font: 16px/1.6 var(--body);
+  }
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding-block: 3.5rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    gap: 2rem;
+  }
+  .brand { font: 600 0.95rem/1 var(--display); letter-spacing: 0.01em; color: var(--muted); }
+  h1 { font: 600 clamp(2rem, 6vw, 2.75rem)/1.1 var(--display); margin: 0; text-wrap: balance; }
+  .lede { margin: 0.75rem 0 0; color: var(--muted); font-size: 1.1rem; max-width: 34rem; }
+  h2 { font: 600 1.15rem/1.3 var(--display); margin: 0 0 0.75rem; }
+  section { display: grid; gap: 0.25rem; }
+  ol, ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+  li::marker { color: var(--muted); }
+  a { color: var(--accent); }
+  code { font: 0.9em var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 0.05em 0.35em; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+    box-shadow: 0 1px 2px #0000000d, 0 10px 30px -18px #00000033;
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .card-head span { font: 600 0.75rem/1 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  pre {
+    margin: 0;
+    font: 0.9rem/1.55 var(--mono);
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-width: 0;
+  }
+  button {
+    font: 600 0.9rem/1 var(--body);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 0;
+    border-radius: 999px;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+  }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .note { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .times { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>
+
+<style>body { margin: 0; }</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Business.md · Beta</div>
+    <h1 style="margin-top:0.75rem">Set up Business.md with Claude Code</h1>
+    <p class="lede">The simple framework for using AI in your business and work. Paste one prompt, answer a few questions, and Claude builds your workspace on your own computer.</p>
+  </header>
+
+  <section>
+    <h2>Before you start</h2>
+    <ul>
+      <li><a href="https://claude.com/claude-code">Claude Code</a> on your computer. Run it in Terminal, not a cloud workspace.</li>
+      <li><a href="https://nodejs.org">Node.js</a> 22 or newer, and Git (on a Mac, run <code>xcode-select --install</code>).</li>
+      <li>Access to the Control Station repository on GitHub. We'll send this with your beta invite.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Start</h2>
+    <ol>
+      <li>Open Terminal and type <code>claude</code>.</li>
+      <li>Paste this prompt and press Enter:</li>
+    </ol>
+  </section>
+
+  <div class="card">
+    <div class="card-head">
+      <span>Your prompt</span>
+      <button type="button" id="copy">Copy prompt</button>
+    </div>
+    <pre id="prompt">Set up Business.md for me: follow ONBOARDING.md from https://github.com/jasecoop/business-md.</pre>
+    <p class="note">Claude may ask permission to run commands. Choosing “yes, for this session” keeps it moving.</p>
+  </div>
+
+  <section>
+    <h2>What happens next</h2>
+    <ol>
+      <li>A short welcome, then a few questions about your business, one at a time.</li>
+      <li>Claude reads back what it heard. Say yes, and it builds your workspace.</li>
+      <li>Control Station opens in your browser with your departments, processes, people and tools.</li>
+    </ol>
+    <div class="times"><span>Questions: about 10 min</span><span>Build: about 8 min</span></div>
+  </section>
+
+  <section>
+    <h2>Coming back later</h2>
+    <p class="note" style="color:inherit">Run this in Terminal, using your workspace's name in lowercase with dashes (for example <code>harbour-kitchens</code>):</p>
+    <pre>cd ~/Documents/&lt;your-business&gt;-control-station && npm run -s onboard:open -- &lt;your-workspace&gt;</pre>
+  </section>
+
+  <footer>Your workspace is plain Markdown files in <code>~/Documents/&lt;your-business&gt;-control-station/business.md</code> on your computer. Nothing is uploaded.</footer>
+</main>
+
+<script>
+  const button = document.getElementById("copy");
+  const prompt = document.getElementById("prompt");
+  button.addEventListener("click", async () => {
+    const text = prompt.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(prompt);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Selected: press ⌘C";
+    }
+    setTimeout(() => (button.textContent = "Copy prompt"), 2500);
+  });
+</script>
+</body>
+</html>

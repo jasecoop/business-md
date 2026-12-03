@@ -1,0 +1,11 @@
+export type ReferencePart = { text: string; raw?: string; href?: string; object?: string; property?: string };
+export type ReferenceItem = { label: string; source: string; object: string; property?: string };
+export function capitalise(value: string): string;
+export function referenceParts(value: unknown): ReferencePart[];
+export function referenceText(value: unknown): string;
+export function relativeReference(source: string, target: string): string;
+export function referenceLink(item: ReferenceItem, source: string): string;
+export function resolveReference(source: string, href: string): string | null;
+export function referenceStrings(value: unknown): string[];
+export function documentReferences(value: unknown): ReferencePart[];
+export function validateReferences(documents: unknown[], objects: unknown[]): void;

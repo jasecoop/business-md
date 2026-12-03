@@ -1,0 +1,31 @@
+export function emptyStation(company, name) {
+  return {
+    company,
+    revision: "empty",
+    overview: null,
+    index: [],
+    groups: [],
+    objects: [],
+    relationships: [],
+    actions: [],
+    processes: [],
+    tools: [],
+    people: [],
+    properties: [],
+    documents: [],
+    agent: {
+      company,
+      name,
+      entrypoint: "",
+      mode: "hosted",
+      revision: "empty",
+      contextRevision: "empty",
+      stages: [],
+      catalogs: [],
+      work: [],
+      gaps: [],
+      packetLimit: 24000,
+      entryPrompt: "Sync company Markdown to populate this station.",
+    },
+  };
+}

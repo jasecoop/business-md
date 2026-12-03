@@ -1,0 +1,4 @@
+interface:
+  display_name: "Business Mapper"
+  short_description: "Map business evidence into a reviewed ontology"
+  default_prompt: "Use $business-mapper to model this company's core objects, properties, relationships and actions from its selected evidence."

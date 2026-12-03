@@ -1,0 +1,1173 @@
+/* Onboarding: one job per screen. Matches the Paper "Control Station" file,
+   page "Onboarding · beta flow" (artboards C1–C8): a grid background, a step
+   list sitting on the grid at the left and a content box, at most 700px
+   wide, centred. The content box hugs its content with a minimum height so
+   it doesn't jump between screens. */
+.onb {
+  position: relative;
+  --onb-shadow: 0 1px 2px #0000000a, 0 8px 24px -12px #0000001f;
+  --onb-box-min: 600px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-height: 100dvh;
+  padding: 16px;
+  background-color: var(--veroni-ground);
+  background-image: var(--veroni-lattice);
+  background-size: var(--veroni-cell) var(--veroni-cell);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* The wave of squares that crosses the grid when someone moves on. It
+   covers the whole page so its squares line up with the grid. */
+.onb-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.onb-steps,
+.onb-stage {
+  z-index: 1;
+}
+
+/* Step list: no panel; each step is its own white item on the grid. */
+.onb-steps {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 256px;
+  height: calc(100dvh - 32px);
+  padding: 20px 12px 16px;
+}
+.onb-steps-top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.onb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 8px;
+}
+.onb-brand-mark {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.onb-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.onb-brand-text strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.onb-brand-text small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-foreground);
+}
+.onb-steps ol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+}
+.onb-steps li > :is(button, .onb-step) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  background: var(--background);
+  font-size: 13px;
+  line-height: 16px;
+  text-align: left;
+  color: var(--muted-foreground);
+}
+.onb-steps li[data-state="done"] > * {
+  color: #404040;
+}
+.onb-steps li[data-state="done"] > button {
+  cursor: pointer;
+  transition: box-shadow 150ms;
+}
+.onb-steps li[data-state="done"] > button:hover {
+  box-shadow: 0 0 0 1px var(--border);
+}
+.onb-steps li[data-state="current"] > * {
+  box-shadow:
+    0 0 0 1.5px #171717,
+    0 8px 20px -12px #00000040;
+  color: var(--foreground);
+  font-weight: 600;
+}
+.onb-steps li[data-state="upcoming"] > * {
+  opacity: 0.6;
+  filter: blur(1.5px);
+}
+@media (prefers-reduced-motion: reduce), (prefers-contrast: more) {
+  .onb-steps li[data-state="upcoming"] > * {
+    filter: none;
+  }
+}
+.onb-step-mark {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #d4d4d4;
+  border-radius: 9px;
+  color: #fff;
+}
+[data-state="done"] .onb-step-mark {
+  border-color: #171717;
+  background: #171717;
+}
+[data-state="current"] .onb-step-mark {
+  border-color: #171717;
+}
+[data-state="current"] .onb-step-mark::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: #171717;
+}
+.onb-steps-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-foreground);
+}
+.onb-steps-foot a,
+.onb-compact a {
+  font-size: 13px;
+  font-weight: 500;
+  color: #404040;
+}
+.onb-steps-foot a:hover,
+.onb-compact a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Content box */
+.onb-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  /* On tall windows, start lower so the box sits near the middle without
+     moving as it grows. */
+  padding-top: max(0px, calc((100dvh - 792px) / 2));
+  /* Centre the box in the window, not just beside the step list, when
+     there's room: 1004px is the page padding, list and gap plus the box. */
+  padding-right: min(272px, max(0px, 100vw - 1004px));
+}
+.onb-compact {
+  display: none;
+}
+.onb-box {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 700px;
+  min-height: var(--onb-box-min);
+  overflow: clip;
+  border-radius: 16px;
+  background: var(--background);
+  box-shadow: var(--onb-shadow);
+}
+.onb-progress {
+  flex-shrink: 0;
+  height: 3px;
+  background: var(--muted);
+}
+.onb-progress span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transform-origin: left;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.onb-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 24px 64px;
+}
+.onb-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 560px;
+  animation: onb-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.onb-screen[data-direction="-1"] {
+  animation-name: onb-back;
+}
+@keyframes onb-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@keyframes onb-back {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+.onb-title {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.onb-title h1 {
+  font-size: 32px;
+  line-height: 37px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  outline: none;
+}
+.onb-title p {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--muted-foreground);
+}
+.onb-hint {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--muted-foreground);
+}
+.onb-error {
+  font-size: 14px;
+  color: var(--destructive);
+}
+
+/* Text fields: 48px, 17px text; a soft grey ring when focused. */
+.onb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.onb-text {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--input);
+  border-radius: 10px;
+  background: var(--background);
+  font-size: 17px;
+  line-height: 22px;
+  color: var(--foreground);
+  outline: none;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+.onb-text::placeholder,
+.onb-search input::placeholder {
+  color: #a1a1a1;
+}
+.onb-text:focus,
+.onb-search:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 40%, transparent);
+}
+.onb .onb-text:focus-visible {
+  outline: none;
+}
+.onb-text-small {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+.onb-textarea {
+  height: auto;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 21px;
+  resize: vertical;
+}
+.onb-tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 16px;
+  color: #404040;
+  cursor: pointer;
+}
+.onb-tick input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--primary);
+}
+
+/* What we learnt: a bordered list of label / value rows. */
+.onb-learnt {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.onb-learnt > div {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+.onb-learnt > div + div {
+  border-top: 1px solid var(--border);
+}
+.onb-learnt dt {
+  flex-shrink: 0;
+  width: 110px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted-foreground);
+}
+.onb-learnt dd {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 21px;
+}
+.onb-learnt dd small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-foreground);
+}
+.onb-learnt [data-empty] {
+  color: var(--muted-foreground);
+}
+.onb-row-action {
+  flex-shrink: 0;
+  align-self: flex-start;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.onb-row-action:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.onb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+.onb-pills li {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f2f2f2;
+  font-size: 13px;
+  line-height: 18px;
+  color: #404040;
+}
+.onb-learnt > .onb-learnt-saved {
+  background: #fafafa;
+}
+.onb-learnt-saved dd {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.onb-learnt-saved strong {
+  font-weight: 600;
+}
+.onb-saved-mark {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #6c4675;
+}
+
+/* Checkboxes on task rows and record cards. */
+.onb-check {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #d4d4d4;
+  border-radius: 5px;
+  color: #fff;
+}
+[aria-checked="true"] > .onb-check {
+  border: 0;
+  background: var(--primary);
+}
+/* Add rows ("+ Add a task", "+ Add another"): dashed until typed into. */
+.onb [data-add] {
+  border: 1px dashed #d4d4d4;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.onb [data-add][data-editing] {
+  border-style: solid;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 40%, transparent);
+  cursor: text;
+}
+.onb [data-add] input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--foreground);
+  outline: none;
+}
+.onb [data-add] input:focus-visible {
+  outline: none;
+}
+
+/* Your tasks: tickable rows with the source on the right. */
+.onb-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.onb-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  font-size: 14px;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms;
+}
+.onb-task:hover {
+  border-color: var(--ring);
+}
+.onb-task[aria-checked="true"] {
+  border: 1.5px solid var(--primary);
+  padding: 7.5px 13.5px;
+}
+.onb-task-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+.onb-task small {
+  flex-shrink: 0;
+  max-width: 40%;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tools: a bordered list, then the search combobox and its results. */
+.onb-avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  color: #404040;
+}
+.onb-avatar[data-own] {
+  border: 1px dashed #c4c4c4;
+  background: var(--background);
+}
+.onb-tool-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  list-style: none;
+}
+.onb-tool-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 10px 8px 14px;
+}
+.onb-tool-list li + li {
+  border-top: 1px solid var(--border);
+}
+.onb-tool-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.onb-tool-state {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-foreground);
+}
+.onb-tool-state i {
+  width: 6px;
+  height: 6px;
+  border: 1px solid #c4c4c4;
+  border-radius: 3px;
+}
+.onb-tool-state[data-connected] {
+  color: #404040;
+}
+.onb-tool-state[data-connected] i {
+  border: 0;
+  background: #16a34a;
+}
+.onb-tool-list button {
+  display: flex;
+  flex-shrink: 0;
+  padding: 6px;
+  border-radius: 6px;
+  color: #a1a1a1;
+  cursor: pointer;
+}
+.onb-tool-list button:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.onb-combobox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.onb-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--input);
+  border-radius: 10px;
+  color: var(--muted-foreground);
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+.onb-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  color: var(--foreground);
+  outline: none;
+}
+.onb .onb-search input:focus-visible {
+  outline: none;
+}
+.onb-results {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--background);
+  box-shadow: 0 12px 32px -14px #00000040;
+  list-style: none;
+}
+.onb-results li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.onb-results li[aria-selected="true"] {
+  background: var(--muted);
+}
+.onb-results .onb-avatar {
+  border-radius: 8px;
+  font-size: 13px;
+}
+.onb-result-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.onb-result-text strong {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.onb-result-text small {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.onb-result-enter {
+  font: 12px/16px var(--font-sans);
+  color: var(--muted-foreground);
+}
+.onb-own-mark {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px dashed #c4c4c4;
+  border-radius: 8px;
+  color: #525252;
+}
+
+/* Important records: compact cards, three to a row. */
+.onb-records {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.onb-record {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--background);
+  font-size: 13px;
+  line-height: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms;
+}
+.onb-record:hover {
+  border-color: var(--ring);
+}
+.onb-record[aria-checked="true"] {
+  border: 1.5px solid var(--primary);
+  padding: 0 9.5px;
+}
+.onb-record .onb-check {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+}
+.onb-record-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.onb-record-text strong,
+.onb-record-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.onb-record-text strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.onb-record-text small {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--muted-foreground);
+}
+.onb-record[data-add] input {
+  font-size: 13px;
+}
+@media (max-width: 599px) {
+  .onb-records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* How things connect: pair chips, the question and numbered answers. */
+.onb-pair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -8px;
+  color: #a3a3a3;
+}
+.onb-pair span {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: #404040;
+}
+.onb-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.onb-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    background 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+.onb-option > span {
+  flex: 1;
+}
+.onb-option kbd {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: 600 11px/14px var(--font-sans);
+  color: var(--muted-foreground);
+}
+.onb-option:hover {
+  border-color: var(--ring);
+}
+.onb-option[aria-checked="true"] {
+  border-color: var(--primary);
+  background: #fafafa;
+  box-shadow: 0 0 0 3px #17171714;
+}
+
+/* Review your map: three labelled groups. */
+.onb-review-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.onb-review {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.onb-review h2 {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.onb-review-records {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+.onb-review-records li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.onb-review-records button {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  color: #a3a3a3;
+  cursor: pointer;
+}
+.onb-review-records button:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.onb-review-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+.onb-review-links li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.onb-review-links li > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.onb-review-links li[data-rejected] > span:first-child {
+  color: #a3a3a3;
+  text-decoration: line-through 1px;
+}
+.onb-segmented {
+  display: flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: 8px;
+  background: #f2f2f2;
+}
+.onb-segmented button {
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.onb-segmented button[aria-checked="true"] {
+  background: var(--background);
+  box-shadow: 0 1px 2px #00000014;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.onb-review-tasks {
+  font-size: 14px;
+  line-height: 22px;
+  color: #404040;
+}
+
+/* The final screen: building, then ready. */
+.onb-building-title {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.onb-building-title .onb-spinner {
+  width: 22px;
+  height: 22px;
+  border-width: 2.5px;
+  border-radius: 11px;
+}
+.onb-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #d4d4d4;
+  border-top-color: var(--primary);
+  border-radius: 6px;
+  animation: onb-spin 800ms linear infinite;
+}
+@keyframes onb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.onb-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.onb-prompt > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fafafa;
+}
+.onb-prompt code {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 13px;
+}
+/* A preview of the main processes on a smaller grid, coloured by
+   department and joined by lines. */
+.onb-map {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px 0;
+  min-height: 220px;
+  padding: 24px;
+  border-radius: 20px;
+  background-color: #f0f0f0;
+  background-image:
+    linear-gradient(to right, #fff 1px, transparent 1px),
+    linear-gradient(#fff 1px, transparent 1px);
+  background-size: 24px 24px;
+  list-style: none;
+}
+.onb-map li {
+  --onb-map-color: #737373;
+  display: flex;
+  align-items: center;
+}
+.onb-map li + li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 28px;
+  height: 1px;
+  background: var(--primary);
+}
+.onb-map-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 136px;
+  padding: 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--onb-map-color) 24%, white);
+  color: color-mix(in srgb, var(--onb-map-color) 45%, black);
+}
+.onb-map small {
+  align-self: flex-start;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #ffffffa6;
+  font-size: 10px;
+  line-height: 12px;
+}
+.onb-map strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.onb .onb-open {
+  align-self: flex-start;
+  height: 44px;
+  padding: 0 16px 0 20px;
+  border-radius: 10px;
+}
+.onb-folder {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted-foreground);
+}
+.onb-folder code {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+/* Footer */
+.onb-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 72px;
+  padding: 0 24px;
+  border-top: 1px solid var(--border);
+}
+.onb-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.onb .onb-back {
+  padding-left: 8px;
+  padding-right: 12px;
+}
+.onb .onb-continue {
+  height: 36px;
+  padding-left: 14px;
+  padding-right: 12px;
+  border-radius: 10px;
+}
+.onb .onb-skip {
+  color: #404040;
+  font-weight: 500;
+  background: var(--muted);
+}
+.onb-enter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 8px;
+  font-size: 13px;
+  line-height: 16px;
+  color: #a1a1a1;
+}
+.onb-enter kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding-inline: 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--muted);
+  font: 500 11px/14px var(--font-sans);
+  color: var(--muted-foreground);
+}
+.onb :is(button, a, input, textarea):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+/* Narrow screens: the step list becomes a compact bar above the box. */
+@media (max-width: 899px) {
+  .onb {
+    padding: 12px;
+  }
+  .onb-steps {
+    display: none;
+  }
+  .onb-stage {
+    gap: 12px;
+    padding-top: 0;
+    padding-right: 0;
+  }
+  .onb-compact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 700px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: var(--background);
+    box-shadow: var(--onb-shadow);
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+  .onb-compact strong {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--foreground);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .onb-box {
+    --onb-box-min: 0px;
+  }
+  .onb-body {
+    padding: 40px 20px 40px;
+  }
+  .onb-title h1 {
+    font-size: 26px;
+    line-height: 31px;
+  }
+  .onb-footer {
+    padding: 0 12px;
+  }
+  .onb-enter {
+    display: none;
+  }
+  .onb-learnt > div {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .onb-learnt dt {
+    width: auto;
+    flex: 1 0 100%;
+  }
+  .onb-learnt > div:has(.onb-row-action) dt {
+    flex: 1;
+  }
+  .onb-learnt > div:has(.onb-row-action) dd {
+    order: 3;
+    flex: 1 0 100%;
+  }
+  .onb-tool-list li {
+    flex-wrap: wrap;
+    column-gap: 10px;
+    row-gap: 2px;
+  }
+  .onb-tool-state {
+    order: 3;
+    flex: 1 0 100%;
+    padding-left: 36px;
+  }
+  .onb-review-links li {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onb-screen {
+    animation: none;
+  }
+  .onb-progress span {
+    transition: none;
+  }
+  .onb-spinner {
+    animation: none;
+  }
+}

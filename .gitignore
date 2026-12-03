@@ -1,0 +1,28 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+.wrangler/
+.dev.vars*
+.env*
+wrangler.production.jsonc
+
+**/.control-station/mapper/
+.gstack/
+
+.local-memory/
+
+.local-tools/
+
+# Local review screenshots and machine-specific skill installation receipts.
+.impeccable/review/
+.scratch/feature-backlog/skill-installation.json
+.scratch/feature-backlog/skill-verification.json
+
+# A local Business.md workspace created inside this folder by onboarding.
+/business.md/
+
+# Local setup and agent settings.
+.mcp.json
+.claude/
+.scratch/

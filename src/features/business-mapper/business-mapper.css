@@ -1,0 +1,422 @@
+.mapper-page {
+  height: calc(100dvh - 64px);
+  overflow: auto;
+  padding: 30px 32px 64px;
+  background: #fafbf9;
+  color: #253b31;
+  font-size: 14px;
+  line-height: 1.65;
+  scrollbar-color: #b5c1b8 #fafbf9;
+}
+.mapper-page ::selection {
+  background: #d2e5d9;
+  color: #183e2a;
+}
+.mapper-page :focus-visible {
+  outline: 2px solid #39684d;
+  outline-offset: 3px;
+}
+.mapper-page h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+.mapper-page h2 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.mapper-page h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 28px 0 10px;
+}
+.mapper-page h4 {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.mapper-page p {
+  margin: 8px 0 14px;
+  max-width: 72ch;
+}
+.mapper-page a {
+  text-underline-offset: 3px;
+}
+.mapper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.mapper-header p {
+  color: #53675b;
+}
+.mapper-header > a {
+  text-decoration: underline;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.mapper-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid #d6dfd6;
+  margin-bottom: 28px;
+}
+.mapper-steps button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 10px;
+  font-size: 13px;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.mapper-steps button[aria-current] {
+  border-color: #39684d;
+  font-weight: 600;
+  color: #254f36;
+}
+.mapper-steps button:disabled {
+  color: #6c746f;
+  cursor: default;
+}
+.mapper-steps button:hover:not(:disabled) {
+  background: #edf3ed;
+}
+.mapper-steps button > span {
+  border: 1px solid currentColor;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+}
+.mapper-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 42px;
+  max-width: 1240px;
+}
+.mapper-main {
+  min-width: 0;
+}
+.mapper-aside {
+  border-top: 1px solid #d6dfd6;
+  color: #53675b;
+  font-size: 13px;
+}
+.mapper-aside h3 {
+  color: #253b31;
+  margin-top: 18px;
+}
+.mapper-aside ol {
+  padding-left: 18px;
+  list-style: decimal;
+}
+.mapper-aside li {
+  margin-bottom: 12px;
+}
+.mapper-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 500;
+  margin: 22px 0;
+}
+.mapper-field > span,
+.mapper-muted {
+  color: #53675b;
+  font-size: 13px;
+  font-weight: 400;
+}
+.mapper-field textarea,
+.mapper-field input[type="file"] {
+  width: 100%;
+  border: 1px solid #c8d3ca;
+  border-radius: 8px;
+  background: white;
+  padding: 12px;
+  font: inherit;
+  font-weight: 400;
+  color: #253b31;
+  caret-color: #39684d;
+}
+.mapper-field textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+.mapper-field textarea::placeholder {
+  color: #637268;
+  opacity: 1;
+}
+.mapper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 12px;
+}
+.mapper-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 25px 16px;
+  background: #f2f6f1;
+  border: 1px dashed #8eaa95;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.mapper-upload span {
+  color: #53675b;
+  font-size: 12px;
+}
+.mapper-upload input {
+  max-width: 100%;
+  margin-top: 10px;
+}
+.mapper-source-list {
+  margin: 12px 0;
+}
+.mapper-source-list li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #dfe5df;
+}
+.mapper-source-list li > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mapper-page small {
+  display: block;
+  font-size: 12px;
+  color: #53675b;
+}
+.mapper-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 14px 0;
+  cursor: pointer;
+}
+.mapper-check input {
+  margin-top: 5px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #39684d;
+}
+.mapper-confirm {
+  padding: 18px;
+  background: #edf3ed;
+  border: 1px solid #c8d8cb;
+  border-radius: 10px;
+  margin-top: 24px;
+}
+.mapper-messages [role="alert"] {
+  padding: 16px;
+  border: 1px solid #d9ac9c;
+  border-radius: 10px;
+  background: #fff5f1;
+  color: #763822;
+  margin-bottom: 20px;
+}
+.mapper-page details {
+  border-bottom: 1px solid #d6dfd6;
+  padding: 12px 0;
+}
+.mapper-page summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mapper-page summary::before {
+  content: "+";
+  width: 12px;
+  color: #53675b;
+}
+.mapper-page details[open] > summary::before {
+  content: "−";
+}
+.mapper-page summary > span {
+  font-size: 12px;
+  color: #53675b;
+  font-weight: 400;
+}
+.mapper-page summary:hover {
+  color: #39684d;
+}
+.mapper-page article {
+  padding: 18px 0;
+  border-bottom: 1px solid #e5eae5;
+  overflow-wrap: anywhere;
+}
+.mapper-page article:last-child {
+  border: 0;
+}
+.mapper-page dl {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr);
+  gap: 8px 14px;
+  margin: 16px 0;
+}
+.mapper-page dt {
+  color: #53675b;
+}
+.mapper-page dd {
+  overflow-wrap: anywhere;
+}
+.mapper-primary-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.mapper-primary-map a {
+  border: 1px solid #b7cdbd;
+  border-radius: 12px;
+  background: #f0f6ef;
+  padding: 16px;
+  text-decoration: none;
+}
+.mapper-primary-map a:hover {
+  background: #e4efdf;
+}
+.mapper-primary-map span {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #46634e;
+}
+.mapper-links li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin: 8px 0;
+}
+.mapper-links li > span {
+  color: #53675b;
+}
+.mapper-table-wrap {
+  overflow: auto;
+  margin: 12px 0;
+}
+.mapper-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  min-width: 460px;
+}
+.mapper-page caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.mapper-page th,
+.mapper-page td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #dfe5df;
+  vertical-align: top;
+}
+.mapper-page th {
+  color: #53675b;
+}
+.mapper-page blockquote {
+  background: #eff3ed;
+  border-radius: 8px;
+  padding: 12px;
+  white-space: pre-wrap;
+}
+.mapper-file-list summary {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.mapper-file-list pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.6 monospace;
+  max-height: 400px;
+  overflow: auto;
+  padding: 14px;
+  background: white;
+  margin-top: 12px;
+}
+.mapper-questions {
+  border: 1px solid #d8c99a;
+  padding: 16px;
+  border-radius: 10px;
+  background: #fffaf0;
+  margin-top: 24px;
+}
+.mapper-questions h3 {
+  margin-top: 0;
+}
+.mapper-questions li {
+  margin: 8px 0;
+}
+.mapper-published {
+  padding: 22px;
+  border: 1px solid #abc7b0;
+  border-radius: 12px;
+  background: #edf5ea;
+}
+.mapper-published h3 {
+  margin-top: 6px;
+}
+.mapper-published button {
+  margin: 4px 8px 4px 0;
+}
+@media (max-width: 1050px) {
+  .mapper-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mapper-aside {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .mapper-page {
+    padding: 22px 16px 40px;
+  }
+  .mapper-header {
+    flex-direction: column;
+    gap: 0;
+  }
+  .mapper-steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 6px;
+  }
+  .mapper-steps button {
+    padding: 12px 4px;
+    font-size: 12px;
+  }
+  .mapper-page h1 {
+    font-size: 24px;
+  }
+  .mapper-page dl {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+  .mapper-actions > button {
+    max-width: 100%;
+    height: auto;
+    min-height: 36px;
+    white-space: normal;
+  }
+}

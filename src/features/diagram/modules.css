@@ -1,0 +1,53 @@
+:root {
+  --veroni-cell: 32px;
+  --veroni-ground: #f0f0f0;
+  --veroni-rule: #ffffff;
+  --veroni-radius: 32px;
+  --veroni-board-radius: 56px;
+}
+:root {
+  --veroni-lattice:
+    linear-gradient(to right, var(--veroni-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--veroni-rule) 1px, transparent 1px);
+}
+.veroni-surface {
+  background-color: var(--veroni-ground);
+  background-image: var(--veroni-lattice);
+  background-size: var(--veroni-cell) var(--veroni-cell);
+  border: 0;
+  border-radius: var(--veroni-board-radius);
+  isolation: isolate;
+}
+.veroni-page-heading {
+  min-height: 64px;
+}
+.veroni-page-title {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  min-width: 0;
+}
+.veroni-page-title > span {
+  font:
+    11px/20px ui-monospace,
+    SFMono-Regular,
+    monospace;
+  color: #656565;
+  white-space: nowrap;
+}
+.veroni-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 767px) {
+  :root {
+    --veroni-board-radius: 32px;
+  }
+  .veroni-page-title {
+    gap: 10px;
+  }
+  .veroni-page-title > span {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "groups": {
+    "supply": {
+      "width": 540,
+      "height": 410,
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "sales": {
+      "width": 540,
+      "height": 410,
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    "experience": {
+      "width": 540,
+      "height": 232,
+      "position": {
+        "x": 320,
+        "y": 500
+      }
+    }
+  },
+  "objects": {
+    "product": {
+      "x": 24,
+      "y": 80
+    },
+    "sku": {
+      "x": 296,
+      "y": 80
+    },
+    "supplier": {
+      "x": 24,
+      "y": 252
+    },
+    "inventory": {
+      "x": 296,
+      "y": 252
+    },
+    "order": {
+      "x": 24,
+      "y": 80
+    },
+    "order-line": {
+      "x": 296,
+      "y": 80
+    },
+    "shipment": {
+      "x": 24,
+      "y": 252
+    },
+    "customer": {
+      "x": 24,
+      "y": 80
+    },
+    "return": {
+      "x": 296,
+      "y": 80
+    }
+  }
+}

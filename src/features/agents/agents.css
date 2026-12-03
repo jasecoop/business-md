@@ -1,0 +1,214 @@
+.agents-page h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.agents-filters select,
+.agent-form select {
+  border: 1px solid #dce2dc;
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: white;
+  font-size: 12px;
+}
+.agent-sheet[data-slot="sheet-content"] {
+  width: min(760px, 95vw);
+  max-width: none;
+  overflow: auto;
+}
+.agent-detail,
+.agent-form {
+  padding: 0 24px 28px;
+}
+.agent-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #657167;
+  padding: 18px 0;
+  border-bottom: 1px solid #e5e8e4;
+}
+.agent-detail-meta button {
+  margin-left: auto;
+}
+.agent-detail section,
+.agent-detail details {
+  border-top: 1px solid #e5e8e4;
+  padding: 20px 0;
+}
+.agent-detail h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.agent-detail p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #657167;
+}
+.agent-detail pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  margin: 10px 0;
+}
+.agent-detail summary {
+  cursor: pointer;
+  font-size: 12px;
+}
+.agent-instructions {
+  padding: 22px 0;
+}
+.agent-instructions h3 {
+  margin-top: 20px;
+}
+.agent-instructions p {
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+.agent-related-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 12px 0;
+  gap: 10px;
+}
+.agent-form {
+  display: grid;
+  gap: 18px;
+}
+.agent-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.agent-form label > span {
+  color: #7b857b;
+  font-size: 11px;
+  font-weight: 400;
+}
+.agent-form textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1px solid #dce2dc;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  font-weight: 400;
+}
+.agent-form .agent-instructions-input {
+  min-height: 280px;
+}
+.agent-form-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.agent-form-footer {
+  display: flex;
+  gap: 8px;
+}
+.agent-form-error {
+  color: #a33333;
+  font-size: 12px;
+}
+.agent-form-error button {
+  margin-top: 10px;
+}
+.agent-reference-options summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.agent-reference-options p {
+  font-size: 12px;
+  color: #6f7b72;
+  margin: 10px 0;
+}
+.agent-reference-options fieldset {
+  padding: 14px 0;
+}
+.agent-reference-options legend {
+  font-size: 12px;
+  font-weight: 600;
+}
+.agent-reference-options label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-weight: 400;
+}
+.agent-reference-options input {
+  accent-color: #526b58;
+}
+@media (max-width: 650px) {
+  .agent-form-pair {
+    grid-template-columns: 1fr;
+  }
+  .agent-detail,
+  .agent-form {
+    padding: 0 16px 24px;
+  }
+
+}
+
+/* Agents are a scan-friendly, full-width directory. */
+.agent-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid #e2e6e2;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* "How to start" panel, opened from the page header. */
+.agents-start {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+.agents-start h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.agents-start p {
+  margin-top: 6px;
+  max-width: 72ch;
+  font-size: 14px;
+  line-height: 20px;
+  color: color-mix(in srgb, var(--foreground) 75%, var(--background));
+}
+.agents-start blockquote {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+.agents-start-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.agents-start-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.agents-start .agents-start-note {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}

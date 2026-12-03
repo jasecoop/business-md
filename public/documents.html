@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Company Markdown · Control Station</title>
+  <style>
+    body {
+      max-width: 64rem;
+      margin: 5vh auto;
+      padding: 0 1.5rem;
+      font: 1rem/1.55 system-ui;
+      color: #182e28;
+      background: #fafbf8;
+    }
+    a {
+      color: #225b47;
+    }
+    select {
+      font: inherit;
+      padding: 0.4rem;
+      max-width: 100%;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding: 1rem;
+      background: white;
+      border: 1px solid #d8dfdc;
+    }
+  </style>
+  <main>
+    <a href="/stations.html">Company stations</a>
+    <h1>Knowledge library</h1>
+    <label>Find a file <input type="search" disabled /></label>
+    <label
+      >Document
+      <select disabled></select
+    ></label>
+    <p role="status">Loading documents…</p>
+    <pre hidden></pre>
+  </main>
+  <script type="module">
+    const company = new URLSearchParams(location.search).get("company");
+    const select = document.querySelector("select");
+    const status = document.querySelector('[role="status"]');
+    const content = document.querySelector("pre");
+    const search = document.querySelector('input[type="search"]');
+    async function load(path) {
+      const params = new URLSearchParams({ company });
+      if (path !== undefined) params.set("path", path);
+      const response = await fetch("/api/documents?" + params);
+      if (!response.ok)
+        throw Error(
+          response.status === 404
+            ? "Company or document unavailable."
+            : "Could not load company Markdown.",
+        );
+      return response.json();
+    }
+    async function read() {
+      const path = select.value;
+      const url = new URL(location.href);
+      url.searchParams.set("path", path);
+      history.replaceState(null, "", url);
+      status.textContent = "Loading document…";
+      content.hidden = true;
+      try {
+        const doc = await load(path);
+        if (path !== select.value) return;
+        content.textContent = doc.markdown;
+        content.hidden = false;
+        status.textContent = "";
+      } catch (error) {
+        if (path === select.value) status.textContent = error.message;
+      }
+    }
+    try {
+      const paths = await load();
+      function filter(preferred) {
+        const matches = paths.filter((path) =>
+          path.toLowerCase().includes(search.value.trim().toLowerCase()),
+        );
+        select.replaceChildren(
+          ...matches.map((path) => new Option(path, path)),
+        );
+        select.disabled = !matches.length;
+        content.hidden = true;
+        if (!matches.length) {
+          status.textContent = paths.length
+            ? "No matching documents."
+            : "Sync company Markdown to see documents here.";
+          return;
+        }
+        if (preferred && !matches.includes(preferred)) {
+          select.selectedIndex = -1;
+          status.textContent = "Document unavailable. Choose another file.";
+          return;
+        }
+        select.value = preferred || matches[0];
+        void read();
+      }
+      search.disabled = !paths.length;
+      search.addEventListener("input", () => filter());
+      select.addEventListener("change", read);
+      filter(new URLSearchParams(location.search).get("path"));
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  </script>
+</html>

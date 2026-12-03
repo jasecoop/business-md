@@ -1,0 +1,21 @@
+.entity-reference { display:inline-flex; align-items:center; gap:4px; vertical-align:baseline; border-radius:5px; background:#111111; color:#f7faf9; padding:2px 5px; max-width:100%; line-height:1.5; font-size:.9em; font-weight:500; text-decoration:none; white-space:normal; }
+.entity-reference svg { flex-shrink:0; }
+a.entity-reference:hover { background:#3b3b3b; text-decoration:none; }
+a.entity-reference:focus-visible { outline:2px solid #6683d9; outline-offset:2px; }
+.entity-reference { transition:background-color 120ms ease; }
+.reference-editor { position:relative; min-width:0; width:100%; }
+.reference-input { border:1px solid #dfe3e7; border-radius:7px; background:white; padding:9px 11px; min-height:36px; font:inherit; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; }
+.reference-input.is-multiline { min-height:90px; }
+.reference-input:empty::before { content:attr(data-placeholder); color:#9a9fa3; pointer-events:none; }
+.reference-input:focus { outline:2px solid #527569; outline-offset:2px; }
+.reference-input .entity-reference { user-select:all; }
+.reference-validation { position:absolute !important; width:1px !important; height:1px !important; opacity:0; padding:0 !important; border:0 !important; bottom:0; left:0; pointer-events:none; }
+.reference-picker { margin-top:6px; padding:5px; border:1px solid #dfe3e7; border-radius:10px; background:white; max-height:260px; overflow-y:auto; box-shadow:0 6px 20px #0000000a; }
+.reference-picker button { display:flex; width:100%; align-items:center; gap:9px; padding:9px; border-radius:6px; text-align:left; cursor:pointer; font-size:12px; }
+.reference-picker button[aria-selected=true],.reference-picker button:hover { background:#f2f5f4; }
+.reference-picker button > svg { flex-shrink:0; }
+.reference-picker button > span:first-of-type { flex:1; min-width:0; }
+.reference-picker small { display:block; font-size:10px; color:#7a8381; }
+.reference-picker .reference-department { flex-shrink:0; padding:3px 6px; border-radius:5px; font-size:10px; max-width:35%; }
+.reference-picker > p { padding:12px; font-size:12px; color:#737c79; }
+@media(max-width:600px) { .reference-picker button { gap:6px; padding:8px 5px; }.entity-reference { flex-wrap:wrap; } }

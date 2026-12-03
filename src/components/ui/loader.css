@@ -1,0 +1,102 @@
+.cs-loader {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: min(60vh, 520px);
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  animation: cs-loader-in 320ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+.cs-loader-screen {
+  min-height: 100dvh;
+  background: var(--background);
+}
+.cs-loader-mark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 6px 20px -12px color-mix(in srgb, var(--foreground) 35%, transparent);
+}
+.cs-loader-mark i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--foreground) 78%, var(--background));
+  transform-origin: left center;
+  animation: cs-loader-line 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.cs-loader-mark i:nth-child(1) {
+  width: 100%;
+}
+.cs-loader-mark i:nth-child(2) {
+  width: 64%;
+  animation-delay: 160ms;
+}
+.cs-loader-mark i:nth-child(3) {
+  width: 84%;
+  animation-delay: 320ms;
+}
+.cs-loader-label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.cs-loader-detail {
+  max-width: 36ch;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--muted-foreground);
+}
+@keyframes cs-loader-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cs-loader-line {
+  0% {
+    opacity: 0.25;
+    transform: scaleX(0.15);
+  }
+  45%,
+  70% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0.25;
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-loader {
+    animation: none;
+  }
+  .cs-loader-mark i {
+    animation: cs-loader-pulse 2.4s ease-in-out infinite;
+    transform: none;
+  }
+  @keyframes cs-loader-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+}

@@ -1,0 +1,541 @@
+.station-workspace .process-workspace {
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+.process-workspace > .process-back {
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+.process-workspace > .process-heading {
+  flex-shrink: 0;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.process-workspace > .process-heading p {
+  display: none;
+}
+.process-map-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+.process-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.process-map-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12px;
+  color: #717171;
+}
+.process-map-path span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.process-map-path button {
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 5px;
+}
+.process-map-path button:hover {
+  background: #f3f3f3;
+}
+.process-map-path [aria-current] {
+  color: #222;
+}
+.process-map-tools {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.process-map-tools button {
+  font-size: 12px;
+}
+.process-palette-anchor {
+  position: relative;
+}
+.process-palette {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+  border: 1px solid #e5e5e5;
+  background: white;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 12px 40px #00000012;
+}
+.process-palette > button {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 12px;
+  width: 100%;
+  border-radius: 8px;
+  cursor: grab;
+}
+.process-palette > button:hover {
+  background: #f4f4f4;
+}
+.process-palette small {
+  display: block;
+  color: #777;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.process-palette > p {
+  padding: 8px 12px;
+  font-size: 10px;
+  color: #777;
+}
+.process-map-stage {
+  flex: 1;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  isolation: isolate;
+}
+.process-map-element {
+  width: 224px;
+  height: 128px;
+  border-radius: 20px;
+  background: #d1e4dc;
+  padding: 16px;
+  color: #293b36;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 0;
+  box-shadow: none;
+}
+.process-map-element.element-action {
+  background: #dbe4f0;
+  color: #293747;
+}
+.process-map-element.element-automation {
+  background: #efe2c5;
+  color: #51432a;
+}
+.process-map-element.element-subprocess {
+  background: #e3dbef;
+  color: #44374f;
+}
+.process-map-element.is-selected {
+  outline: 1.5px solid #333;
+  outline-offset: 4px;
+}
+.process-map-kind {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 10px;
+  opacity: 0.75;
+}
+.process-map-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: left;
+  font-size: 16px;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+  cursor: pointer;
+  font-weight: 500;
+}
+.process-map-title:hover {
+  text-decoration: none;
+}
+.process-map-element small {
+  font-size: 10px;
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.process-map-enter {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  cursor: pointer;
+}
+.process-map-element.element-subprocess {
+  gap: 5px;
+}
+.process-map-stage .react-flow__handle {
+  opacity: 0.5;
+  width: 10px;
+  height: 10px;
+}
+.process-map-stage .react-flow__node:hover .react-flow__handle {
+  opacity: 1;
+}
+.process-map-stage .react-flow__node:focus-visible {
+  outline: 2px solid #333;
+  border-radius: 20px;
+  outline-offset: 4px;
+}
+.process-map-empty {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+  color: #777;
+}
+.process-map-empty h2 {
+  font-size: 22px;
+  color: #303030;
+  letter-spacing: -0.5px;
+}
+.process-map-empty p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.process-map-empty button {
+  pointer-events: auto;
+  background: white;
+}
+.process-map-caption {
+  position: absolute;
+  z-index: 10;
+  top: 20px;
+  left: 24px;
+  max-width: calc(100% - 48px);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #ffffffef;
+  font-size: 12px;
+  color: #666;
+  pointer-events: auto;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.process-map-caption > *, .process-map-caption span { flex-shrink: 0; }
+.process-map-caption a, .process-map-caption button { padding: 4px; white-space: nowrap; }
+.process-map-caption svg { flex-shrink: 0; }
+
+.process-map-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 10px;
+  color: #707070;
+  padding: 0 6px 4px;
+}
+.process-map-footer > span:first-child {
+  margin-right: auto;
+}
+.process-map-footer button {
+  text-decoration: underline;
+  cursor: pointer;
+}
+.process-map-alert {
+  padding: 10px 14px;
+  background: #fff4df;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #664e25;
+}
+.process-element-editor {
+  max-width: 460px;
+}
+.process-element-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+}
+.process-element-checks label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.process-element-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 20px 0;
+}
+@media (max-width: 767px) {
+  .station-workspace .process-workspace {
+    min-height: 740px;
+    padding-bottom: 8px;
+  }
+  .process-workspace > .process-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .process-workspace .process-title {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .process-workspace .process-title > svg {
+    display: none;
+  }
+  .process-map-tools {
+    width: 100%;
+    gap: 4px;
+  }
+  .process-map-tools button {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+  .process-map-footer > span:first-child {
+    display: none;
+  }
+  .process-palette {
+    right: -80px;
+    width: 265px;
+  }
+}
+
+.process-map-element {
+  padding: 0;
+  background: none !important;
+}
+.process-card-surface {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #d1e4dc;
+}
+.element-action .process-card-surface {
+  background: #dbe4f0;
+}
+.element-automation .process-card-surface {
+  background: #efe2c5;
+}
+.process-map-element.element-subprocess {
+  width: 320px;
+  height: 192px;
+}
+.element-subprocess .process-card-surface {
+  background: #e3dbef;
+  gap: 6px;
+}
+.element-subprocess .process-map-title {
+  -webkit-line-clamp: 1;
+}
+.process-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+.subprocess-preview {
+  width: 288px;
+  height: 100px;
+  flex: 1;
+  min-height: 0;
+  background: #ffffff60;
+  border-radius: 10px;
+  pointer-events: none;
+}
+.subprocess-preview .mini-state {
+  fill: #629d87;
+}
+.subprocess-preview .mini-action {
+  fill: #638ab2;
+}
+.subprocess-preview .mini-automation {
+  fill: #be9344;
+}
+.subprocess-preview .mini-subprocess {
+  fill: #9175b0;
+}
+.subprocess-preview text {
+  font-size: 10px;
+  fill: #83778e;
+}
+.process-map-stage.veroni-canvas .react-flow__handle,
+.process-map-stage .veroni-canvas .react-flow__handle {
+  opacity: 0;
+}
+.process-map-stage .veroni-canvas .react-flow__node:hover .react-flow__handle {
+  opacity: 1;
+}
+
+/* States occupy exactly four 32px grid cells in each direction. */
+.process-map-element.element-state {
+  width: 128px;
+  height: 128px;
+}
+.element-state .process-card-surface {
+  padding: 14px 12px;
+  gap: 6px;
+}
+.element-state .process-map-title {
+  font-size: 14px;
+  line-height: 1.2;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+.element-state .process-card-footer small {
+  font-size: 9px;
+}
+/* Shared process references use the same window language as local subprocesses. */
+.process-map-element.element-reference { width: 320px; height: 192px; color: #44374f; }
+.element-reference .process-card-surface { background: #e3dbef; gap: 6px; }
+.element-reference .process-map-title { -webkit-line-clamp: 1; }
+.process-map-title .process-title-fragment { display: inline; cursor: pointer; text-align: left; white-space: pre-wrap; }
+.process-entity { display: inline; background: #ffffffa8; color: #294d43; padding: 1px 4px; border-radius: 4px; box-decoration-break: clone; text-decoration: none; cursor: pointer; }
+.process-entity:hover { background: white; text-decoration: underline; }
+.entity-name-editor { position: relative; }
+.entity-picker { display: grid; max-height: 230px; overflow: auto; border: 1px solid #ddd; border-radius: 10px; background: white; padding: 6px; margin-top: 6px; }
+.entity-picker button { text-align: left; cursor: pointer; padding: 8px; font-size: 13px; border-radius: 5px; }
+.entity-picker button:hover { background: #f3f4f3; }
+.entity-mentions { display: flex; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+.process-library-link { color: #606060; font-size: 12px; padding: 8px; border-radius: 6px; white-space: nowrap; }
+.process-library-link:hover { background: #f4f4f4; }
+.process-map-path a:hover { text-decoration: underline; }
+
+/* Responsibility belongs to the shared process definition, not its map placement. */
+.process-map-element.element-reference,
+.process-map-element.element-subprocess { color: #343b40; }
+.element-reference .process-card-surface,
+.element-subprocess .process-card-surface { background: #e6e9ec; }
+.process-map-element[data-group-assigned] .process-card-surface {
+  background: color-mix(in srgb, var(--process-group-color) 22%, #f5f7f8);
+}
+.process-responsible-group { color: #626c74; font-size: 11px; }
+.process-responsibility-editor { display: grid; gap: 8px; font-size: 12px; }
+
+/* The preview appears at 60% zoom; card geometry and connection anchors stay fixed. */
+.process-map-element.is-overview .process-map-title {
+  margin-block: auto;
+  font-size: 24px;
+  line-height: 1.15;
+  -webkit-line-clamp: 3;
+}
+/* Keep ports in front of the animated card's stacking context. */
+.process-map-element { position: relative; isolation: isolate; overflow: visible; }
+.process-map-element .process-card-surface { position: relative; z-index: 0; }
+.process-map-stage .process-map-element .react-flow__handle { z-index: 3; }
+@media (max-width: 767px) {
+  .process-map-caption { flex-wrap: wrap; gap: 2px 5px; max-height: 35%; }
+  .process-map-caption > span { min-width: 0; max-width: 100%; flex-shrink: 1; }
+  .process-map-caption a, .process-map-caption button { overflow: hidden; text-overflow: ellipsis; }
+}
+
+.process-card-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+.process-card-heading .process-map-kind { flex-shrink:0; font-size:10px; }
+.process-department-tag { font-size:10px; padding:4px 8px; line-height:1.2; border-radius:6px; background:#ffffff90; color:#35434d; max-width:70%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.process-map-element.element-start { color: #573d2e; }
+.element-start .process-card-surface { background: #f2d9cb; }
+.subprocess-preview .mini-start { fill: #d69b78; }
+.element-start .process-map-title { font-size: 18px; }
+
+/* Tools a step uses: small tags on its card, one grid cell taller. */
+.process-map-element.has-tools {
+  height: 160px;
+}
+.process-map-element .process-step-tools {
+  display: flex;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+.process-map-element .process-step-tools li {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 6px 2px 2px;
+  border-radius: 999px;
+  background: #ffffffa6;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.process-step-tools li > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.process-step-tools .process-step-tools-more {
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+.process-step-tool-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+}
+.step-tools-field {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.step-tools-field legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+.step-tools-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.step-tool-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  font-size: 13px;
+  cursor: pointer;
+}
+.step-tool-option[aria-pressed="true"] {
+  border-color: var(--foreground);
+  background: var(--muted);
+  font-weight: 500;
+}
+.step-tool-option .process-step-tool-mark {
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+}

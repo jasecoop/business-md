@@ -1,0 +1,373 @@
+{
+  "revision": "d58465e124aa005eccce935f71ddba7fc36b33e1075416c4fbad3f8575a29493",
+  "entries": [
+    {
+      "id": "approve-return",
+      "kind": "action",
+      "title": "Approve return",
+      "summary": "Approve a requested return after inspecting the item and recording the decision.",
+      "path": "business-map/actions/approve-return.md",
+      "status": "draft"
+    },
+    {
+      "id": "release-order",
+      "kind": "action",
+      "title": "Release order",
+      "summary": "Release a paid order for fulfilment after checking payment and order details.",
+      "path": "business-map/actions/release-order.md",
+      "status": "draft"
+    },
+    {
+      "id": "experience",
+      "kind": "group",
+      "title": "Customer experience",
+      "summary": "Business concepts in customer experience.",
+      "path": "business-map/groups/experience.md",
+      "status": "draft"
+    },
+    {
+      "id": "sales",
+      "kind": "group",
+      "title": "Sales & fulfilment",
+      "summary": "Business concepts in sales & fulfilment.",
+      "path": "business-map/groups/sales.md",
+      "status": "draft"
+    },
+    {
+      "id": "supply",
+      "kind": "group",
+      "title": "Product & supply",
+      "summary": "Business concepts in product & supply.",
+      "path": "business-map/groups/supply.md",
+      "status": "draft"
+    },
+    {
+      "id": "customer",
+      "kind": "object",
+      "title": "Customer",
+      "summary": "A person buying from the footwear business.",
+      "path": "business-map/objects/customer.md",
+      "status": "draft"
+    },
+    {
+      "id": "inventory",
+      "kind": "object",
+      "title": "Inventory item",
+      "summary": "Available stock for a particular SKU at a location.",
+      "path": "business-map/objects/inventory.md",
+      "status": "draft"
+    },
+    {
+      "id": "order-line",
+      "kind": "object",
+      "title": "Order line",
+      "summary": "The quantity and agreed price of one SKU in an order.",
+      "path": "business-map/objects/order-line.md",
+      "status": "draft"
+    },
+    {
+      "id": "order",
+      "kind": "object",
+      "title": "Order",
+      "summary": "A customer purchase, from payment to fulfilment.",
+      "path": "business-map/objects/order.md",
+      "status": "draft"
+    },
+    {
+      "id": "product",
+      "kind": "object",
+      "title": "Product style",
+      "summary": "The design of a shoe, across its sizes and colourways.",
+      "path": "business-map/objects/product.md",
+      "status": "draft"
+    },
+    {
+      "id": "return",
+      "kind": "object",
+      "title": "Return",
+      "summary": "A request to return a purchased item.",
+      "path": "business-map/objects/return.md",
+      "status": "draft"
+    },
+    {
+      "id": "shipment",
+      "kind": "object",
+      "title": "Shipment",
+      "summary": "A delivery carrying an order to a customer.",
+      "path": "business-map/objects/shipment.md",
+      "status": "draft"
+    },
+    {
+      "id": "sku",
+      "kind": "object",
+      "title": "SKU",
+      "summary": "A sellable combination of style, colour and size.",
+      "path": "business-map/objects/sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "supplier",
+      "kind": "object",
+      "title": "Supplier",
+      "summary": "The companies that make and supply the footwear.",
+      "path": "business-map/objects/supplier.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.customer-id",
+      "kind": "property",
+      "title": "Customer ID",
+      "summary": "The identifier of the referenced customer.",
+      "path": "business-map/properties/property.customer-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.order-id",
+      "kind": "property",
+      "title": "Order ID",
+      "summary": "The identifier of the referenced order.",
+      "path": "business-map/properties/property.order-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.product-id",
+      "kind": "property",
+      "title": "Style ID",
+      "summary": "The identifier of the referenced style.",
+      "path": "business-map/properties/property.product-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.sku-id",
+      "kind": "property",
+      "title": "SKU ID",
+      "summary": "The stable identifier of a SKU, reused wherever that SKU is referenced.",
+      "path": "business-map/properties/property.sku-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "property.supplier-id",
+      "kind": "property",
+      "title": "Supplier ID",
+      "summary": "The identifier of the referenced supplier.",
+      "path": "business-map/properties/property.supplier-id.md",
+      "status": "draft"
+    },
+    {
+      "id": "customer-orders",
+      "kind": "relationship",
+      "title": "places",
+      "summary": "Customer places order.",
+      "path": "business-map/relationships/customer-orders.md",
+      "status": "draft"
+    },
+    {
+      "id": "line-sku",
+      "kind": "relationship",
+      "title": "purchases",
+      "summary": "An order line references the SKU being purchased.",
+      "path": "business-map/relationships/line-sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "order-lines",
+      "kind": "relationship",
+      "title": "contains",
+      "summary": "Order contains order line.",
+      "path": "business-map/relationships/order-lines.md",
+      "status": "draft"
+    },
+    {
+      "id": "order-shipment",
+      "kind": "relationship",
+      "title": "fulfilled by",
+      "summary": "Order fulfilled by shipment.",
+      "path": "business-map/relationships/order-shipment.md",
+      "status": "draft"
+    },
+    {
+      "id": "product-sku",
+      "kind": "relationship",
+      "title": "has variants",
+      "summary": "Product style has variants sku.",
+      "path": "business-map/relationships/product-sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "return-line",
+      "kind": "relationship",
+      "title": "returns",
+      "summary": "Return returns order line.",
+      "path": "business-map/relationships/return-line.md",
+      "status": "draft"
+    },
+    {
+      "id": "sku-inventory",
+      "kind": "relationship",
+      "title": "has stock",
+      "summary": "SKU has stock inventory item.",
+      "path": "business-map/relationships/sku-inventory.md",
+      "status": "draft"
+    },
+    {
+      "id": "supplier-product",
+      "kind": "relationship",
+      "title": "supplies",
+      "summary": "Supplier supplies product style.",
+      "path": "business-map/relationships/supplier-product.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.customer",
+      "kind": "source",
+      "title": "Customer",
+      "summary": "Where AI finds customers.",
+      "path": "intelligence/sources/customer.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.inventory",
+      "kind": "source",
+      "title": "Inventory item",
+      "summary": "Where AI finds inventory.",
+      "path": "intelligence/sources/inventory.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.order-line",
+      "kind": "source",
+      "title": "Order line",
+      "summary": "Where AI finds order lines.",
+      "path": "intelligence/sources/order-line.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.order",
+      "kind": "source",
+      "title": "Order",
+      "summary": "Where AI finds orders.",
+      "path": "intelligence/sources/order.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.product",
+      "kind": "source",
+      "title": "Product style",
+      "summary": "Where AI finds product styles.",
+      "path": "intelligence/sources/product.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.return",
+      "kind": "source",
+      "title": "Return",
+      "summary": "Where AI finds returns.",
+      "path": "intelligence/sources/return.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.shipment",
+      "kind": "source",
+      "title": "Shipment",
+      "summary": "Where AI finds shipments.",
+      "path": "intelligence/sources/shipment.md",
+      "status": "draft"
+    },
+    {
+      "id": "source.sku",
+      "kind": "source",
+      "title": "SKU",
+      "summary": "Where AI finds sku records.",
+      "path": "intelligence/sources/sku.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns",
+      "kind": "process",
+      "title": "Returns & refunds",
+      "summary": "From a customer return request to a checked item and a resolved refund.",
+      "path": "processes/returns/process.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.approve-return",
+      "kind": "process-step",
+      "title": "Approve return",
+      "summary": "Apply the existing approval action for an eligible request.",
+      "path": "processes/returns/steps/approve-return.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.close-case",
+      "kind": "process-step",
+      "title": "Notify customer and close",
+      "summary": "Communicate the outcome and close the case.",
+      "path": "processes/returns/steps/close-case.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.confirm-request",
+      "kind": "process-step",
+      "title": "Confirm the request",
+      "summary": "Establish the purchase and the reason for the return.",
+      "path": "processes/returns/steps/confirm-request.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.decline-return",
+      "kind": "process-step",
+      "title": "Explain the declined return",
+      "summary": "Communicate the decision and escalation route.",
+      "path": "processes/returns/steps/decline-return.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.inspect-item",
+      "kind": "process-step",
+      "title": "Inspect item",
+      "summary": "Check the returned footwear against the purchase.",
+      "path": "processes/returns/steps/inspect-item.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.issue-refund",
+      "kind": "process-step",
+      "title": "Issue refund",
+      "summary": "Resolve the refund after the inspection decision.",
+      "path": "processes/returns/steps/issue-refund.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.needs-input",
+      "kind": "process-step",
+      "title": "Resolve an exception",
+      "summary": "Request a human decision on an exceptional return.",
+      "path": "processes/returns/steps/needs-input.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.record-disposition",
+      "kind": "process-step",
+      "title": "Record inventory disposition",
+      "summary": "Decide whether the item can return to sellable stock.",
+      "path": "processes/returns/steps/record-disposition.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.return-instructions",
+      "kind": "process-step",
+      "title": "Send return instructions",
+      "summary": "Arrange receipt of the return.",
+      "path": "processes/returns/steps/return-instructions.md",
+      "status": "draft"
+    },
+    {
+      "id": "returns.review-return",
+      "kind": "process-step",
+      "title": "Review return",
+      "summary": "Assess eligibility and select an outcome.",
+      "path": "processes/returns/steps/review-return.md",
+      "status": "draft"
+    }
+  ]
+}

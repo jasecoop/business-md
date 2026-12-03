@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Company stations · Control Station</title>
+  <style>
+    body {
+      font: 1rem/1.6 system-ui;
+      color: #182e28;
+      background: #fafbf8;
+      max-width: 48rem;
+      margin: 8vh auto;
+      padding: 0 1.5rem;
+    }
+    h1 {
+      font-size: 2.4rem;
+    }
+    li {
+      margin: 1rem 0;
+    }
+    button,
+    input {
+      font: inherit;
+      padding: 0.4rem 0.7rem;
+    }
+    code {
+      font-size: 0.85rem;
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: #225b47;
+    }
+  </style>
+  <main>
+    <h1>Company stations</h1>
+    <ul id="companies"></ul>
+    <form>
+      <label
+        >Company name <input name="company" maxlength="120" required
+      /></label>
+      <button>Create station</button>
+    </form>
+    <p id="status" role="status"></p>
+    <p><a href="/account.html">Account and people</a></p>
+    <a href="/cdn-cgi/access/logout">Sign out</a>
+  </main>
+  <script type="module">
+    const status = document.querySelector("#status"),
+      list = document.querySelector("ul"),
+      form = document.querySelector("form");
+    async function refresh() {
+      const response = await fetch("/api/companies");
+      if (!response.ok) throw Error("Sign in to load your companies.");
+      const companies = await response.json();
+      const teamResponse = await fetch("/api/team-tools");
+      if (teamResponse.ok) {
+        for (const station of await teamResponse.json()) {
+          if (!companies.some((c) => c.id === station.id))
+            companies.push({ ...station, toolsOnly: true });
+        }
+      }
+      list.replaceChildren();
+      for (const company of companies) {
+        const li = document.createElement("li"),
+          name = document.createElement("a"),
+          detail = document.createElement("code");
+        name.textContent = company.name;
+        name.href = company.toolsOnly
+          ? "/team-tools.html?station=" + encodeURIComponent(company.id)
+          : "/?company=" + encodeURIComponent(company.id);
+        detail.textContent = company.id;
+        if (company.toolsOnly) {
+          li.append(name);
+          list.append(li);
+          continue;
+        }
+        const documents = document.createElement("a");
+        documents.href =
+          "/documents.html?company=" + encodeURIComponent(company.id);
+        documents.textContent = "Browse Markdown";
+        li.append(name, " · ", documents, document.createElement("br"), detail);
+        if (company.revision === "empty")
+          li.append(document.createTextNode(" · Awaiting first Markdown sync"));
+        list.append(li);
+      }
+      status.textContent = companies.length
+        ? ""
+        : "Create your first company to sync its Markdown.";
+    }
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      form.querySelector("button").disabled = true;
+      try {
+        const r = await fetch("/api/companies", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: form.elements.company.value }),
+        });
+        if (!r.ok) throw Error("Could not create the company.");
+        form.reset();
+        await refresh();
+      } catch (e) {
+        status.textContent = e.message;
+      } finally {
+        form.querySelector("button").disabled = false;
+      }
+    };
+    refresh().catch((e) => (status.textContent = e.message));
+  </script>
+</html>
